@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import VerificationBadge from "../components/VerificationBadge.astro";
+
+const history = [
+  { season: "上一個花季", detail: "12月下旬初開、1月上旬約五成、1月中下旬盛開、2月初花期結束。盛開的兩個週末人潮最多。" },
+  { season: "前一年花季", detail: "暖冬影響開花偏晚，1月中旬才過五成、1月底盛開、2月上旬落花。" },
+  { season: "長期規律", detail: "多數年份12月下旬初開、1月上中旬進入高峰，整段可賞期約3–4週，受寒流與降雨影響大。" },
+];
+---
+
+<BaseLayout
+  title="梅山公園梅花攻略｜花期、最新花況與拍攝方法"
+  description="梅山公園梅花什麼時候開？花期多在12月下旬至1月，約三千株梅樹沿山坡綻放。整理歷年花況紀錄、盛開判斷方法、賞梅路線與拍攝建議，花季期間花況加密更新。"
+  path="/plum-blossom/"
+  breadcrumbName="梅花攻略"
+  ogImage="/images/plum-blossom-closeup.jpg"
+>
+  <PageHero
+    title="梅山公園梅花攻略"
+    answer="梅山公園的梅花多在12月下旬初開、1月上中旬盛開，可賞期約3至4週，園內約三千株梅樹沿山坡展開，是南台灣代表性賞梅地點。花季期間本站每2–3天更新花況，盛開週末每日更新，出發前先看今日狀況。"
+    image="/images/plum-blossom-closeup.jpg"
+    imageAlt="梅山公園梅林中盛開的白色梅花，五瓣白花沿枝排列"
+    verifiedType="history"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <p class="max-w-3xl rounded-xl bg-plum/40 p-4 text-sm leading-relaxed">
+      目前為非花季，本頁為歷史紀錄模式。下一個花季預計12月下旬開始，屆時<a href="/today/" class="text-pine underline">今日狀況</a>會恢復花季更新頻率。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">梅花什麼時候開？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      梅花對氣溫非常敏感：寒流來得早，12月中就可能初開；暖冬則會推遲到1月。經驗上「初開到五成」約需10天，「五成到盛開」再一週左右，盛開後若遇下雨會快速落花。與其記日期，不如看本站的成數回報。
+    </p>
+    <h3 class="mt-6 font-bold">歷年花況紀錄</h3>
+    <div class="mt-3 space-y-3">
+      {
+        history.map((h) => (
+          <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+            <p class="font-bold text-pine">{h.season}</p>
+            <p class="mt-1.5">{h.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-3"><VerificationBadge type="history" /></p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">賞梅怎麼走？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      梅林集中在主入口進來的中下坡段，走<a href="/walking-routes/#easy" class="text-pine underline">輕鬆路線</a>30分鐘就能看完精華；想俯拍整片梅林，再沿階梯上<a href="/photo-spots/#summit-lookout" class="text-pine underline">瞭望台</a>。盛開週末上午9點後人潮明顯，建議8點前抵達，停車細節見<a href="/parking/" class="text-pine underline">停車攻略</a>。
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      <figure class="overflow-hidden rounded-2xl border border-pine/15 bg-white">
+        <img src="/images/plum-blossom-branch.jpg" alt="梅山公園梅枝上初開的白梅與花苞" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="px-4 py-3 text-sm text-mist">初開階段的梅枝：花苞多、開花疏，適合拍特寫（2013年1月拍攝）</figcaption>
+      </figure>
+      <figure class="overflow-hidden rounded-2xl border border-pine/15 bg-white">
+        <img src="/images/lookout-plum-season.jpg" alt="梅花季由瞭望台俯瞰梅林、步道與梅山市區" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="px-4 py-3 text-sm text-mist">花季的瞭望台視角，可俯瞰梅林與市區（2025年1月31日拍攝）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">梅花怎麼拍？</h2>
+    <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+      <li>白花容易過曝：晴天請降0.3–0.7格曝光，清晨與傍晚柔光最穩。</li>
+      <li>中長焦（85mm以上）壓縮花枝層次，廣角則靠近單枝、帶入藍天。</li>
+      <li>雨後或清晨拍帶水珠的花瓣，是梅花最耐看的細節。</li>
+      <li>完整機位與人像站位見<a href="/photo-spots/" class="text-pine underline">拍照點資料庫</a>。</li>
+    </ul>
+  </section>
+</BaseLayout>

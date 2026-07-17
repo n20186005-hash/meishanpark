@@ -1,0 +1,195 @@
+---
+import "../styles/global.css";
+import { SITE, PARK, NAV } from "../data/park";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // 以 / 開頭並以 / 結尾，例如 /parking/
+  ogImage?: string;
+  breadcrumbName?: string;
+}
+
+const { title, description, path, ogImage = "/images/hero-park-overview.jpg", breadcrumbName } = Astro.props;
+const canonical = `${SITE.domain}${path}`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "WebSite",
+    "@id": `${SITE.domain}/#website`,
+    url: `${SITE.domain}/`,
+    name: SITE.name,
+    inLanguage: "zh-Hant-TW",
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE.domain}/#website` },
+    mainEntity: { "@id": `${SITE.domain}/#attraction` },
+    inLanguage: "zh-Hant-TW",
+  },
+  {
+    "@type": "TouristAttraction",
+    "@id": `${SITE.domain}/#attraction`,
+    name: PARK.name,
+    alternateName: "嘉義梅山公園",
+    description:
+      "位於嘉義縣梅山鄉的山坡公園，以約三千株梅樹、現代文學步道、木棧道、樹屋平台與觀景空間聞名，梅花季與鳳凰花季為主要賞花期。",
+    publicAccess: true,
+    isAccessibleForFree: true,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "梅山鄉",
+      addressRegion: "嘉義縣",
+      addressCountry: "TW",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: PARK.latitude,
+      longitude: PARK.longitude,
+    },
+  },
+];
+
+if (breadcrumbName) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    "@id": `${canonical}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "首頁", item: `${SITE.domain}/` },
+      { "@type": "ListItem", position: 2, name: breadcrumbName, item: canonical },
+    ],
+  });
+}
+
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.domain}${ogImage}`} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap"
+    />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body class="bg-cream font-sans text-ink">
+    <header class="border-b border-pine/15 bg-cream/95 backdrop-blur sticky top-0 z-40">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="回到嘉義梅山公園指南首頁">
+          <img src="/favicon.svg" alt="" width="36" height="36" class="rounded-lg" />
+          <span class="leading-tight">
+            <span class="block text-lg font-bold text-pine">梅山公園</span>
+            <span class="block text-[11px] tracking-wide text-mist">嘉義縣梅山鄉・實用指南</span>
+          </span>
+        </a>
+        <a
+          href={PARK.googleMapsDir}
+          target="_blank"
+          rel="noopener"
+          class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-pine px-4 py-2 text-sm font-medium text-cream hover:bg-pine-dark"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg>
+          開始導航
+        </a>
+      </div>
+      <nav class="mx-auto max-w-6xl overflow-x-auto px-4 pb-2" aria-label="主選單">
+        <ul class="flex gap-1 whitespace-nowrap text-sm">
+          {
+            NAV.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    "inline-block rounded-full px-3 py-1.5 hover:bg-pine hover:text-cream",
+                    path === item.href ? "bg-pine text-cream font-medium" : "text-ink/80",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-16 bg-pine text-cream/90">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
+        <div>
+          <p class="text-lg font-bold text-cream">嘉義梅山公園指南</p>
+          <p class="mt-1 text-sm text-cream/70">Meishan Park Guide</p>
+          <p class="mt-3 text-sm leading-relaxed">
+            本網站為非官方旅遊資訊網站，與嘉義縣政府、梅山鄉公所及公園管理單位無隸屬關係。花況、交通與設施狀況可能臨時變動，請以現場及主管機關公告為準。
+          </p>
+        </div>
+        <div>
+          <p class="font-medium text-cream">常用頁面</p>
+          <ul class="mt-3 grid grid-cols-2 gap-y-2 text-sm">
+            {NAV.map((item) => (
+              <li><a href={item.href} class="hover:underline">{item.label}</a></li>
+            ))}
+            <li><a href="/report/" class="hover:underline">資訊修正回報</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-medium text-cream">前往梅山公園</p>
+          <p class="mt-3 text-sm leading-relaxed">{PARK.addressText}</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-sm">
+            <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="rounded-full border border-cream/40 px-3 py-1 hover:bg-cream/10">Google Maps 導航</a>
+            <a href={PARK.appleMapsDir} target="_blank" rel="noopener" class="rounded-full border border-cream/40 px-3 py-1 hover:bg-cream/10">Apple 地圖導航</a>
+          </div>
+          <p class="mt-4 text-xs leading-relaxed text-cream/60">
+            部分照片取自 Wikimedia Commons（CC BY / CC BY-SA 授權），詳見<a href="/about/" class="underline">關於本站</a>。
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-cream/15 py-4 text-center text-xs text-cream/60">
+        © {new Date().getFullYear()} meishanpark.com・梅山公園實用導覽站
+      </div>
+    </footer>
+
+    <!-- 行動裝置固定底列：導航／地圖／停車 -->
+    <nav
+      class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-pine/20 bg-cream md:hidden"
+      aria-label="快速操作"
+    >
+      <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-medium text-pine">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg>
+        導航
+      </a>
+      <a href="/map/" class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 border-x border-pine/15 text-xs font-medium text-pine">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+        地圖
+      </a>
+      <a href="/parking/" class="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-medium text-pine">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 3H6v18h4v-6h3c3.31 0 6-2.69 6-6s-2.69-6-6-6zm.2 8H10V7h3.2c1.1 0 2 .9 2 2s-.9 2-2 2z"/></svg>
+        停車
+      </a>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import VerificationBadge from "../components/VerificationBadge.astro";
+---
+
+<BaseLayout
+  title="梅山公園鳳凰花攻略｜樹屋平台、花期與機位"
+  description="梅山公園鳳凰花在哪裡？樹屋平台旁的老鳳凰木5月下旬至6月中旬盛開，橘紅花冠與木棧平台同框是招牌畫面。整理花期規律、最佳拍攝時段與替代機位。"
+  path="/phoenix-flower/"
+  breadcrumbName="鳳凰花攻略"
+  ogImage="/images/phoenix-flower.jpg"
+>
+  <PageHero
+    title="梅山公園鳳凰花攻略"
+    answer="梅山公園的鳳凰花集中在樹屋平台周邊，老鳳凰木每年5月下旬到6月中旬盛開，橘紅色花冠環繞木棧平台，是園區初夏最具代表性的畫面。上午7點到9點側光最好拍，本季花期已於6月下旬結束。"
+    image="/images/phoenix-flower.jpg"
+    imageAlt="鳳凰木枝頭的橘紅色鳳凰花與羽狀複葉，背景為天空"
+    verifiedType="history"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <p class="max-w-3xl rounded-xl bg-phoenix/10 p-4 text-sm leading-relaxed">
+      本季鳳凰花已於6月下旬落花結束。下一次花期預計明年5月中下旬初開，花季前本頁會更新當年觀察。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">鳳凰花在哪個位置？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      最集中的位置是<a href="/photo-spots/#phoenix-treehouse-platform" class="text-pine underline">樹屋平台</a>：木棧平台環著老鳳凰木而建，從主入口步行約8分鐘，途中有一段短階梯。平台本身就是觀花位置，花開時抬頭即是滿樹橘紅，也能平視花冠——這是平地看鳳凰木少有的角度。
+    </p>
+    <h3 class="mt-6 font-bold">花期規律</h3>
+    <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+      <li>5月中下旬初開，6月上旬進入盛開，6月中下旬落花。</li>
+      <li>盛花期常與梅雨重疊：雨後隔天早上花最乾淨，也最容易拍到落花紅毯。</li>
+      <li>單棵樹的花況年年有別，出發前看<a href="/today/" class="text-pine underline">今日狀況</a>的鳳凰花欄位。</li>
+    </ul>
+    <p class="mt-3"><VerificationBadge type="history" /></p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">怎麼拍最好看？</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <figure class="overflow-hidden rounded-2xl border border-pine/15 bg-white">
+        <img src="/images/phoenix-tree.jpg" alt="鳳凰木樹冠盛開的橘紅色花朵近景" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="px-4 py-3 text-sm text-mist">盛開期的鳳凰木樹冠（示意照片，攝於台灣）</figcaption>
+      </figure>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <ul class="list-disc space-y-2 pl-5">
+          <li><span class="font-medium">07:00–09:00</span>：上午側光，紅花層次最好；午後頂光偏硬。</li>
+          <li>用平台欄杆當前景線條，24–35mm 可以同時收進平台與花冠。</li>
+          <li>70mm 以上壓縮拍「花牆」，逆光時拍羽狀葉的透光剪影。</li>
+          <li>人多時退到平台下方步道轉角仰拍樹冠，機位詳見<a href="/photo-spots/" class="text-pine underline">拍照點資料庫</a>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">順路安排</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      鳳凰花季正值初夏，建議上午看花、順走<a href="/literary-trail/" class="text-pine underline">文學步道</a>乘涼，中午前下山回梅山市區用餐。停車與交通見<a href="/parking/" class="text-pine underline">停車攻略</a>與<a href="/transportation/" class="text-pine underline">交通方式</a>。
+    </p>
+  </section>
+</BaseLayout>

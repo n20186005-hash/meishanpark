@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { PARK } from "../data/park";
+---
+
+<BaseLayout
+  title="梅山公園停車攻略｜停車場位置、花季管制與替代方案"
+  description="梅山公園停車場在哪裡？汽車與機車停哪、花季假日交通管制、滿位替代方案、停車場到入口步行時間，以及避開人潮的抵達時間建議。"
+  path="/parking/"
+  breadcrumbName="停車攻略"
+>
+  <PageHero
+    title="梅山公園停車攻略"
+    answer="梅山公園旁設有停車空間，但梅花季假日容易滿位並可能實施交通管制。建議花季上午8點前抵達，停車場滿位時依現場標誌與人員指引停放，避免駛入狹窄道路尋找臨時車位。"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h2 class="text-2xl font-bold text-pine">梅山公園停車場在哪裡？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      主要停車空間就在主入口旁（台3線側），汽車與機車分區停放，從停車場走到主入口約1–3分鐘、皆為平面路線。梅山市區的公有停車格距離公園步行約8–10分鐘，是花季最實用的備援。
+    </p>
+    <div class="mt-5 grid gap-3 md:grid-cols-3">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">入口停車區（首選）</p>
+        <p class="mt-2">主入口旁平面空間，非花季平日幾乎必有位。到入口步行約1–3分鐘。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">機車停放區</p>
+        <p class="mt-2">入口另一側設機車格，花季會另外劃設臨時區，依現場指引停放。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">市區公有停車格（備援）</p>
+        <p class="mt-2">梅山市區中山路周邊路邊格與空地，步行8–10分鐘上坡即達公園。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">花季假日會管制嗎？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      梅花盛開的週末（多在1月），主辦單位視人潮可能實施交通引導或管制，入口停車區常在上午9點前滿位。實測經驗：
+    </p>
+    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+      <li><span class="font-medium">08:00 前抵達</span>：幾乎都停得進入口停車區。</li>
+      <li><span class="font-medium">09:00–10:30</span>：入口區滿位機率高，直接停市區再步行上來反而更快。</li>
+      <li><span class="font-medium">中午之後</span>：人潮最多，若遇管制請依現場人員指引，勿臨停台3線路肩。</li>
+    </ul>
+    <p class="mt-4 max-w-3xl rounded-xl bg-plum/40 p-4 text-sm leading-relaxed">
+      花季前本頁會更新當年度的管制公告與引導動線；出發前請再看一次<a href="/today/" class="text-pine underline">今日狀況</a>的停車欄位。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">停車之後怎麼走到入口？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      入口停車區：出停車場即見公園主入口意象與導覽看板，入口廣場旁有公廁，建議出發前先使用。市區停車：沿中山路往東側山坡方向步行，跟著「梅山公園」指標即可，路線多為緩上坡，帶長輩請預留10–15分鐘。
+    </p>
+    <div class="mt-5 flex flex-wrap gap-2.5">
+      <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">導航到梅山公園</a>
+      <a href="/map/" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">看園區地圖</a>
+      <a href="/walking-routes/" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">選一條步行路線</a>
+    </div>
+  </section>
+</BaseLayout>

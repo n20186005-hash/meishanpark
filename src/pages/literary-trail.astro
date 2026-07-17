@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<BaseLayout
+  title="梅山現代文學步道｜在地作家詩文石刻的散步路線"
+  description="梅山公園內的現代文學步道2014年啟用，沿坡設置嘉義在地作家的詩文石刻與作家簡介牆，全程林蔭、坡度平緩，是全年都適合的安靜散步路線。"
+  path="/literary-trail/"
+  breadcrumbName="現代文學步道"
+  ogImage="/images/literary-trail-monument.jpg"
+>
+  <PageHero
+    title="梅山現代文學步道"
+    answer="現代文學步道位於梅山公園中段山坡，2014年設置，把嘉義在地作家的詩文刻在沿線石板上，入口處有黑色作家簡介碑與梅花圖騰牆。全程多在樹蔭下、坡度平緩，走走讀讀約20至30分鐘，全年皆宜。"
+    image="/images/literary-trail-monument.jpg"
+    imageAlt="梅山現代文學步道入口的黑色石碑，金字刻著作家簡介，一旁是梅花圖騰牆"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h2 class="text-2xl font-bold text-pine">這條步道在看什麼？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      梅山是嘉義文風很盛的山城，這條步道以「出生或成長於梅山、嘉義的現代文學作家」為主題，沿線石刻收錄數十位作家的詩句與散文片段，入口的黑色石碑刻著完整的作家名錄與簡介。石刻依出生年代排序，一路往上走，就像把嘉義百年的文學讀過一遍。
+    </p>
+    <p class="mt-4 max-w-3xl font-serif text-lg leading-relaxed text-wood">
+      走文學步道不趕路——挑幾方石刻慢慢讀，山風翻頁。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">怎麼走？</h2>
+    <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+      <li>從主入口步行約6分鐘，在梅林上緣右轉即是步道入口（<a href="/map/" class="text-pine underline">園區地圖</a>有標）。</li>
+      <li>前段緩坡適合多數訪客，深處有台階；輪椅與嬰兒車建議走到入口段即回。</li>
+      <li>樹蔭多、陰天也適合，上午9–11點林間光斑最好拍，機位見<a href="/photo-spots/#literary-trail" class="text-pine underline">拍照點</a>。</li>
+      <li>接續往上可銜接木棧道與樹屋平台，串成<a href="/walking-routes/#standard" class="text-pine underline">標準路線</a>。</li>
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">延伸閱讀</h2>
+    <ul class="mt-3 flex flex-wrap gap-2.5 text-sm">
+      <li><a href="/history/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">梅山公園歷史</a></li>
+      <li><a href="/walking-routes/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">步行路線</a></li>
+      <li><a href="/photo-spots/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">拍照點資料庫</a></li>
+    </ul>
+  </section>
+</BaseLayout>

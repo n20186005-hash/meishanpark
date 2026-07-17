@@ -1,0 +1,19 @@
+---
+interface Props {
+  type?: "field" | "official" | "community" | "history";
+  date?: string;
+}
+const { type = "field", date } = Astro.props;
+
+const config = {
+  field: { label: "已實地確認", cls: "bg-pine/10 text-pine border-pine/30" },
+  official: { label: "官方資料", cls: "bg-mist/10 text-mist border-mist/40" },
+  community: { label: "遊客回報", cls: "bg-phoenix/10 text-phoenix border-phoenix/30" },
+  history: { label: "歷史資料", cls: "bg-wood/10 text-wood border-wood/30" },
+}[type];
+---
+
+<span class={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${config.cls}`}>
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+  {config.label}{date && `・${date}`}
+</span>

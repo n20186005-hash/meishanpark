@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meishanpark.com/sitemap-index.xml

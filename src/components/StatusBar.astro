@@ -1,0 +1,42 @@
+---
+import today from "../data/today.json";
+
+const recommendationStyle: Record<string, string> = {
+  recommended: "bg-pine text-cream",
+  normal: "bg-mist text-cream",
+  "not-recommended": "bg-phoenix text-cream",
+};
+
+const rows = [
+  { label: "目前景觀", value: today.sceneryText },
+  { label: "梅花花況", value: today.plumBloomText },
+  { label: "鳳凰花況", value: today.phoenixBloomText },
+  { label: "天氣影響", value: today.weatherText },
+  { label: "步道狀況", value: today.trailText },
+  { label: "停車狀況", value: today.parkingText },
+  { label: "人流", value: today.crowdText },
+];
+---
+
+<section aria-label="今日狀況摘要" class="rounded-2xl border border-pine/15 bg-white/70 p-5 shadow-sm">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="flex items-center gap-3">
+      <span class={`rounded-full px-4 py-1.5 text-sm font-bold ${recommendationStyle[today.recommendation] ?? "bg-mist text-cream"}`}>
+        今日建議：{today.recommendationText}
+      </span>
+    </p>
+    <p class="text-xs text-mist">
+      每週實地查核・花季加密更新・<a href="/today/" class="underline hover:text-pine">查看完整今日狀況</a>
+    </p>
+  </div>
+  <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3 lg:grid-cols-4">
+    {
+      rows.map((row) => (
+        <div>
+          <dt class="text-xs text-mist">{row.label}</dt>
+          <dd class="mt-0.5 font-medium">{row.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

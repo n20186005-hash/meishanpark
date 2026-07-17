@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import GoogleMap from "../components/GoogleMap.astro";
+import VerificationBadge from "../components/VerificationBadge.astro";
+import { PARK } from "../data/park";
+---
+
+<BaseLayout
+  title="梅山公園交通方式｜自駕、公車與步行入口"
+  description="怎麼去嘉義梅山公園？自駕走國道3號竹崎交流道接台3線約15分鐘；公車可搭嘉義客運往梅山，於梅山站下車步行約10分鐘。含 Google 地圖導航連結。"
+  path="/transportation/"
+  breadcrumbName="交通方式"
+>
+  <PageHero
+    title="怎麼去梅山公園？"
+    answer="自駕最方便：國道3號竹崎交流道下，接166縣道與台3線往梅山市區，約15分鐘即達，公園就在台3線旁。搭公車可從嘉義市搭嘉義客運往梅山，於梅山站下車後步行約10分鐘。"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h2 class="text-2xl font-bold text-pine">自駕怎麼走？</h2>
+    <div class="mt-4 grid gap-3 md:grid-cols-2">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p class="font-bold">從國道3號（推薦）</p>
+        <p class="mt-2 text-sm">竹崎交流道下 → 166縣道往竹崎、梅山方向 → 接台3線北上 → 梅山市區東側即見公園與停車區，交流道起約15分鐘。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p class="font-bold">從嘉義市區</p>
+        <p class="mt-2 text-sm">沿台1線或159縣道往北，接台3線經民雄、大林往梅山，車程約40–50分鐘。假日花季請預留塞車時間。</p>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-mist">導航直接輸入「梅山公園」即可，目的地座標 {PARK.latitude}, {PARK.longitude}。停車細節見<a href="/parking/" class="text-pine underline">停車攻略</a>。</p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">搭公車可以到嗎？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      可以。從嘉義市（嘉義火車站旁轉運中心）搭乘嘉義客運往梅山方向路線，於「梅山」站下車，沿中山路往東步行約10分鐘即達公園主入口。班次平日與假日不同，出發前請先以嘉義客運官網或 Google Maps 查詢當日時刻。
+    </p>
+    <p class="mt-3"><VerificationBadge type="official" /> <span class="ml-2 text-sm text-mist">路線與班次以客運業者公告為準</span></p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">步行入口在哪裡？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      主入口位於台3線旁、梅山市區東側山坡下，入口有公園意象與導覽看板，最好認。從梅山市區中心（郵局、市場一帶）步行約8–12分鐘，多為緩上坡。園區另有次入口連接東側道路，較適合熟門熟路的訪客。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">位置地圖</h2>
+    <div class="mt-4"><GoogleMap mode="click" /></div>
+    <div class="mt-4 flex flex-wrap gap-2.5">
+      <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">Google Maps 導航</a>
+      <a href={PARK.appleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">Apple 地圖導航</a>
+    </div>
+  </section>
+</BaseLayout>

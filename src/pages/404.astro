@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="找不到頁面｜嘉義梅山公園指南" description="您要找的頁面不存在。" path="/404/">
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center">
+    <p class="text-6xl">🌸</p>
+    <h1 class="mt-4 text-3xl font-bold text-pine">找不到這一頁</h1>
+    <p class="mt-3 text-mist">頁面可能已移動或不存在。從下面這些常用頁面繼續：</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-2.5 text-sm">
+      <a href="/" class="rounded-full bg-pine px-5 py-2.5 font-medium text-cream hover:bg-pine-dark">回首頁</a>
+      <a href="/today/" class="rounded-full border border-pine/40 px-5 py-2.5 text-pine hover:bg-pine/5">今日狀況</a>
+      <a href="/map/" class="rounded-full border border-pine/40 px-5 py-2.5 text-pine hover:bg-pine/5">園區地圖</a>
+      <a href="/parking/" class="rounded-full border border-pine/40 px-5 py-2.5 text-pine hover:bg-pine/5">停車攻略</a>
+    </div>
+  </section>
+</BaseLayout>

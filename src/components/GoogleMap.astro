@@ -1,0 +1,59 @@
+---
+import { PARK } from "../data/park";
+
+interface Props {
+  /** 直接載入 iframe（放在頁面下方時使用 lazy），或點擊後載入 */
+  mode?: "lazy" | "click";
+  heightClass?: string;
+}
+const { mode = "click", heightClass = "h-[420px]" } = Astro.props;
+---
+
+{
+  mode === "lazy" ? (
+    <div class={`overflow-hidden rounded-2xl border border-pine/15 ${heightClass}`}>
+      <iframe
+        src={PARK.googleEmbed}
+        title="梅山公園 Google 地圖"
+        class="h-full w-full"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      />
+    </div>
+  ) : (
+    <div
+      class={`gmap-placeholder relative flex items-center justify-center overflow-hidden rounded-2xl border border-pine/15 bg-mist/10 ${heightClass}`}
+      data-src={PARK.googleEmbed}
+    >
+      <div class="px-6 text-center">
+        <p class="text-sm text-mist">為了加快頁面載入，Google 地圖採點擊後載入。</p>
+        <button
+          type="button"
+          class="gmap-load mt-3 min-h-[44px] rounded-full bg-pine px-6 py-2.5 font-medium text-cream hover:bg-pine-dark"
+        >
+          載入 Google 地圖
+        </button>
+        <p class="mt-3 text-xs text-mist">
+          或直接開啟
+          <a href={PARK.googleMapsPlace} target="_blank" rel="noopener" class="underline">Google Maps 網頁版</a>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>(".gmap-placeholder").forEach((box) => {
+    box.querySelector(".gmap-load")?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = box.dataset.src ?? "";
+      iframe.title = "梅山公園 Google 地圖";
+      iframe.className = "h-full w-full absolute inset-0";
+      iframe.loading = "lazy";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      box.replaceChildren(iframe);
+    });
+  });
+</script>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import GoogleMap from "../components/GoogleMap.astro";
+import { PARK } from "../data/park";
+---
+
+<BaseLayout
+  title="梅山公園園區地圖｜入口、廁所、設施、路線與拍照點"
+  description="嘉義梅山公園原創園區示意圖：主入口、停車區、公廁位置、梅林、文學步道、木棧道、樹屋平台與瞭望台，並提供 Google 地圖導航與離線保存建議。"
+  path="/map/"
+  breadcrumbName="園區地圖"
+>
+  <PageHero
+    title="梅山公園園區地圖"
+    answer="梅山公園有三個大門入口，停車場位於第二大門與第三大門附近。綠色主步道以無障礙優先設計，串連遊具廣場、表演廣場與兒童遊戲區；上坡次步道通往梅林、文學步道石刻、眺望台、空中廊道與樹屋平台。開車導航用 Google 地圖，進園後用本頁導覽圖。"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h2 class="text-2xl font-bold text-pine">園區導覽圖</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      導覽圖標出三個大門入口、停車場、洗手間、咖啡茶飲休憩點，以及眺望台、觀景台、空中廊道、樹屋平台、梅樹區與文學步道沿線的作家石刻位置。綠色為無障礙優先的主步道，米色為上坡次步道。
+    </p>
+    <figure class="mt-5 overflow-hidden rounded-2xl border border-pine/15 bg-white">
+      <img
+        src="/daolantu.png"
+        alt="梅山公園導覽圖：綠色主步道（無障礙優先）串連第一、第二、第三大門入口、MS造型遊具廣場、表演廣場與兒童遊戲區；次步道通往梅樹區、文學步道石刻、眺望台、觀景台、空中廊道與樹屋平台；停車場位於第二大門與第三大門附近，洗手間位於梅城風采體驗館旁"
+        width="1448"
+        height="1086"
+        class="h-auto w-full"
+      />
+      <figcaption class="border-t border-pine/10 px-4 py-3 text-xs leading-relaxed text-mist">
+        文字版動線：大門入口 → 主步道（綠色、無障礙優先）→ 遊具廣場・表演廣場・兒童遊戲區 →
+        次步道上坡 → 梅樹區與文學步道石刻 → 觀景台・空中廊道 → 樹屋平台・眺望台。詳細走法見<a href="/walking-routes/" class="underline">步行路線</a>。
+      </figcaption>
+    </figure>
+    <p class="mt-3 text-sm text-mist">
+      手機用戶可長按圖片保存，或截圖離線使用；園區內收訊大致正常，但花季人多時網路可能壅塞。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">現場導覽圖對照</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <figure class="overflow-hidden rounded-2xl border border-pine/15 bg-white">
+        <img src="/images/onsite-guide-map.jpg" alt="梅山公園現場設置的導覽圖看板" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="px-4 py-3 text-sm text-mist">園區現場的官方導覽看板，位於主入口廣場旁（拍攝於2020-12）</figcaption>
+      </figure>
+      <figure class="overflow-hidden rounded-2xl border border-pine/15 bg-white">
+        <img src="/images/peaks-guide-board.jpg" alt="瞭望台上的梅山群峰導覽解說圖，對照遠方大尖山等山頭" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="px-4 py-3 text-sm text-mist">瞭望台的群峰解說圖，可對照大尖山（1305M）、二尖山（1279M）等山頭（拍攝於2020-12）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">Google 地圖與導航</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      Google 地圖負責帶你到公園門口；進園之後請改用上方的園區示意圖。目的地座標：{PARK.latitude}, {PARK.longitude}（{PARK.addressText}）。
+    </p>
+    <div class="mt-5"><GoogleMap mode="lazy" /></div>
+    <div class="mt-4 flex flex-wrap gap-2.5">
+      <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">Google Maps 導航</a>
+      <a href={PARK.appleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">Apple 地圖導航</a>
+      <button type="button" id="copy-address" data-address="梅山公園（嘉義縣梅山鄉，台3線旁）" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">複製地址</button>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">接下來看</h2>
+    <ul class="mt-3 flex flex-wrap gap-2.5 text-sm">
+      <li><a href="/walking-routes/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">三種步行路線</a></li>
+      <li><a href="/parking/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">停車攻略</a></li>
+      <li><a href="/photo-spots/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">拍照點資料庫</a></li>
+      <li><a href="/facilities/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">廁所與設施</a></li>
+    </ul>
+  </section>
+
+  <script>
+    const btn = document.getElementById("copy-address");
+    btn?.addEventListener("click", async () => {
+      await navigator.clipboard.writeText((btn as HTMLElement).dataset.address ?? "");
+      btn.textContent = "已複製！";
+      setTimeout(() => (btn.textContent = "複製地址"), 2000);
+    });
+  </script>
+</BaseLayout>

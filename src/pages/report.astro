@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="資訊修正回報｜嘉義梅山公園指南"
+  description="發現梅山公園指南的內容與現場不符？透過電子郵件回報花況、停車、步道或設施的變動，我們會在下一次查核時更新並記錄。"
+  path="/report/"
+  breadcrumbName="資訊修正"
+>
+  <section class="mx-auto max-w-3xl px-4 pt-8 leading-relaxed">
+    <h1 class="text-3xl font-bold text-pine md:text-4xl">回報資訊修正</h1>
+    <p class="mt-4">
+      本站資訊靠定期實地查核維護，但現場狀況隨時可能變動。如果你發現內容與現場不符——例如廁所整修、步道封閉、停車方式改變、花況與描述落差——請告訴我們，你的回報會標示為「遊客回報」，經查核後更新。
+    </p>
+
+    <h2 class="mt-8 text-2xl font-bold text-pine">怎麼回報？</h2>
+    <p class="mt-3">寄一封信到下面的信箱，附上以下資訊最有幫助：</p>
+    <ul class="mt-3 list-disc space-y-1.5 pl-5">
+      <li>哪一頁的哪段內容有誤（貼網址即可）；</li>
+      <li>你在現場看到的實際狀況；</li>
+      <li>到訪日期與大約時間；</li>
+      <li>如果方便，附一張現場照片。</li>
+    </ul>
+    <a
+      href="mailto:hello@meishanpark.com?subject=%E3%80%90%E8%B3%87%E8%A8%8A%E4%BF%AE%E6%AD%A3%E3%80%91"
+      class="mt-6 inline-block min-h-[44px] rounded-full bg-pine px-6 py-3 font-medium text-cream hover:bg-pine-dark"
+    >
+      寄信回報：hello@meishanpark.com
+    </a>
+
+    <p class="mt-8 rounded-xl bg-cream p-4 text-sm text-mist">
+      遊客回報不會直接公開；我們會先查核，再更新到對應頁面並記入查核日誌。急難或治安事件請直接聯絡警消（110／119），公園設施損壞請通報梅山鄉公所。
+    </p>
+  </section>
+</BaseLayout>

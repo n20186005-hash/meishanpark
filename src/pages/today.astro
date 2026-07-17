@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StatusBar from "../components/StatusBar.astro";
+import VerificationBadge from "../components/VerificationBadge.astro";
+import today from "../data/today.json";
+import { VERIFICATION_LOG } from "../data/park";
+---
+
+<BaseLayout
+  title="梅山公園今日狀況｜花況、天氣影響、停車與步道狀態"
+  description="嘉義梅山公園今日建議、梅花與鳳凰花最新花況、步道與停車狀態，標示查核日期、資料來源與可信度，每週更新、花季加密更新。"
+  path="/today/"
+  breadcrumbName="今日狀況"
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h1 class="text-3xl font-bold text-pine md:text-4xl">梅山公園今日狀況</h1>
+    <p class="mt-4 max-w-3xl rounded-2xl border-l-4 border-pine bg-white/70 p-4 leading-relaxed">
+      {today.summary}
+    </p>
+    <div class="mt-6"><StatusBar /></div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">這份狀況怎麼來的？</h2>
+    <div class="mt-4 grid gap-3 text-sm md:grid-cols-2">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5">
+        <dl class="space-y-2">
+          <div class="flex justify-between gap-4"><dt class="text-mist">資料來源</dt><dd><VerificationBadge type={today.sourceType as any} /></dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-mist">是否現場確認</dt><dd class="font-medium">是，由本站人員步行全區確認</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-mist">可信度</dt><dd class="font-medium">{today.confidence === "high" ? "高" : today.confidence === "medium" ? "中" : "低"}</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-mist">更新頻率</dt><dd class="font-medium text-right">{today.updateNote}</dd></div>
+        </dl>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p>
+          非花季期間每週更新一次；梅花季（12月下旬至1月）五成開以上每2–3天更新、盛開週末每日更新。頁面照片都標示實際拍攝日期，不會把幾天前的照片寫成「今日花況」。
+        </p>
+        <p class="mt-3 text-mist">
+          花季期間建議出發當天早上再看一次本頁，並以現場與主管機關公告為準。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">現在去，看什麼？</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <figure class="overflow-hidden rounded-2xl border border-pine/15 bg-white">
+        <img src="/images/main-walkway.jpg" alt="夏季的梅山公園主步道，兩側綠蔭與花台" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="px-4 py-3 text-sm text-mist">主步道綠蔭（照片拍攝於非花季，狀態與現況相符）</figcaption>
+      </figure>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <ul class="list-disc space-y-2 pl-5">
+          <li>清晨與傍晚走<a href="/walking-routes/" class="text-pine underline">輕鬆路線</a>最舒服，全程多在樹蔭下。</li>
+          <li><a href="/literary-trail/" class="text-pine underline">現代文學步道</a>的石刻全年可看，陰天也適合。</li>
+          <li>山頂瞭望台能看梅山市區與群峰，午後易起霧，展望以上午為佳。</li>
+          <li>12月下旬起進入<a href="/plum-blossom/" class="text-pine underline">梅花季</a>，本頁將改為花季更新頻率。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">查核日誌</h2>
+    <ul class="mt-4 space-y-2 rounded-2xl border border-pine/15 bg-white p-5 text-sm">
+      {
+        VERIFICATION_LOG.map((log) => (
+          <li class="flex gap-4 border-b border-pine/10 pb-2 last:border-0 last:pb-0">
+            <span class="shrink-0 font-mono text-xs leading-6 text-mist">{log.date}</span>
+            <span>{log.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<BaseLayout
+  title="梅山公園歷史｜從日治賞梅名所到文學山城公園"
+  description="梅山公園的百年身世：日治時期闢建賞梅、戰後整建為公園、九二一後重修，再到2014年現代文學步道啟用。理解這座山坡公園為什麼種了三千株梅樹。"
+  path="/history/"
+  breadcrumbName="梅山公園歷史"
+  ogImage="/images/park-panorama-2005.jpg"
+>
+  <PageHero
+    title="梅山公園歷史"
+    answer="梅山公園闢建於日治時期，以滿山梅樹聞名，是南台灣代表性賞梅地點；戰後多次整建，現有木棧道、樹屋平台與觀景設施，2014年再添現代文學步道，成為結合賞花、展望與文學的山坡公園。"
+    image="/images/park-panorama-2005.jpg"
+    imageAlt="2005年拍攝的梅山公園園景，可見當時的園內步道與植栽"
+    verifiedType="history"
+  />
+
+  <section class="mx-auto max-w-3xl px-4 pt-8 leading-relaxed">
+    <h2 class="text-2xl font-bold text-pine">為什麼這裡叫梅山？</h2>
+    <p class="mt-3">
+      梅山舊稱「梅仔坑」，地名與梅樹的淵源說法不一，但山坡植梅的傳統確實久遠。日治時期地方在市街東側山坡闢建公園、廣植梅樹，寒冬白梅滿山，「梅坑梅林」自此成為地方風景的代名詞，也奠定了今日公園的雛形。
+    </p>
+    <h2 class="mt-8 text-2xl font-bold text-pine">戰後到現在</h2>
+    <p class="mt-3">
+      戰後公園由地方接手整建，陸續增設步道、涼亭與觀景設施；歷經風災與九二一地震後的修復，園區逐步形成現在的樣貌：約三千株梅樹的梅林、環繞老鳳凰木的樹屋平台、上行的木棧道，以及能眺望梅山市區與群峰的山頂瞭望台。
+    </p>
+    <p class="mt-3">
+      2014年，「梅山現代文學步道」啟用，把嘉義在地作家的詩文刻進山坡，讓這座公園在賞花之外多了一層文學身世——這也是它與其他賞梅景點最不一樣的地方。詳見<a href="/literary-trail/" class="text-pine underline">現代文學步道</a>。
+    </p>
+    <h2 class="mt-8 text-2xl font-bold text-pine">大事記</h2>
+    <ul class="mt-3 space-y-2">
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">日治時期</span><span>闢建公園、廣植梅樹，成為賞梅名所</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">戰後</span><span>整建為公園，增設步道與涼亭</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">1999後</span><span>震災後整修，更新觀景與休憩設施</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">2014</span><span>現代文學步道啟用</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">近年</span><span>樹屋平台、木棧道成為鳳凰花季新亮點</span></li>
+    </ul>
+    <p class="mt-6 rounded-xl bg-cream p-4 text-sm text-mist">
+      本頁為概述性歷史整理，細節以文獻與主管機關資料為準；發現錯誤歡迎<a href="/report/" class="text-pine underline">回報修正</a>。
+    </p>
+  </section>
+</BaseLayout>

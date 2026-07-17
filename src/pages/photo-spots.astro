@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import PhotoSpotCard from "../components/PhotoSpotCard.astro";
+import { PHOTO_SPOTS } from "../data/park";
+---
+
+<BaseLayout
+  title="梅山公園拍照點｜四大機位、最佳時間與焦段建議"
+  description="梅山公園最好拍的位置：鳳凰木樹屋平台、梅林主步道、山頂瞭望台與現代文學步道。每個機位標示最佳時段、光線方向、推薦焦段、距入口步行時間與人多時的替代位置。"
+  path="/photo-spots/"
+  breadcrumbName="拍照點"
+  ogImage="/images/plum-blossom-closeup.jpg"
+>
+  <PageHero
+    title="梅山公園拍照點資料庫"
+    answer="梅山公園有四個主要機位：梅花季的梅林主步道、初夏的鳳凰木樹屋平台、全年可拍的山頂瞭望台與現代文學步道。花季清晨7點到9點光線最穩、人也最少；上午9點後人潮湧入，各機位都附替代位置。"
+    image="/images/lookout-plum-season.jpg"
+    imageAlt="梅花季從瞭望台俯瞰梅林步道、梅山市區與遠山（2025年1月拍攝）"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        PHOTO_SPOTS.map((spot) => (
+          <div id={spot.slug} class="scroll-mt-24">
+            <PhotoSpotCard spot={spot} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">拍攝小抄</h2>
+    <div class="mt-4 grid gap-3 text-sm md:grid-cols-3">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p class="font-bold text-pine">手機怎麼拍梅花</p>
+        <p class="mt-2">開2x以上望遠端貼近單枝，對焦鎖定花蕊後把曝光往下拉0.3–0.7格，白花才不會死白。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p class="font-bold text-pine">人像站位</p>
+        <p class="mt-2">讓人站在花枝後方半步、臉朝光源，用花做前景框；文學步道石碑側面的梅花牆是最穩的人像背景。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p class="font-bold text-pine">順光與逆光時間</p>
+        <p class="mt-2">園區坐東朝西：上午拍市區與梅林順光，下午瞭望台方向轉逆光，適合拍剪影與透光花瓣。</p>
+      </div>
+    </div>
+    <p class="mt-5 text-sm text-mist">
+      每個機位在園區的位置見<a href="/map/" class="text-pine underline">園區地圖</a>；按光線排好的拍攝順序見<a href="/walking-routes/#photo" class="text-pine underline">攝影路線</a>。
+    </p>
+  </section>
+</BaseLayout>

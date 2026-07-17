@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<BaseLayout
+  title="梅山公園設施資訊｜廁所、座椅、遮陽與攤位"
+  description="梅山公園有廁所嗎？主入口廣場與梅林下層各有一處公廁，入口廁所含無障礙廁位。整理座椅涼亭位置、遮蔭路段、飲水與攤位狀況，實地查核標示日期。"
+  path="/facilities/"
+  breadcrumbName="設施資訊"
+>
+  <PageHero
+    title="梅山公園設施資訊"
+    answer="梅山公園有兩處公廁：主入口廣場旁（含無障礙廁位）與梅林下層各一處，山頂瞭望台附近沒有廁所。園內涼亭與座椅集中在梅林與各觀景平台，夏季主步道大多有樹蔭，飲食攤位多在花季假日才出現。"
+    image="/images/main-walkway.jpg"
+    imageAlt="梅山公園入口段主步道，左側為休憩棚架與座椅"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h2 class="text-2xl font-bold text-pine">廁所在哪裡？</h2>
+    <div class="mt-4 grid gap-3 md:grid-cols-2">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">入口公廁（含無障礙）</p>
+        <p class="mt-2">主入口廣場旁，有無障礙廁位與親子友善空間，是全園條件最好的一處。上山前請先使用。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">梅林下層公廁</p>
+        <p class="mt-2">位於梅林集中區下緣步道旁，規模較小。瞭望台與樹屋平台周邊皆無廁所，請預先規劃。</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm text-mist">兩處位置都標在<a href="/map/" class="text-pine underline">園區地圖</a>上。</p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">座椅、涼亭與遮陽</h2>
+    <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+      <li>入口廣場設有棚架與野餐桌椅，適合集合與等人。</li>
+      <li>梅林內有涼亭與零星座椅，是路線中段最好的休息點。</li>
+      <li>瞭望台與觀景平台設有座椅，但正午較曬。</li>
+      <li>主步道兩側多為老樹，夏季上午大多有樹蔭；階梯段較無遮蔽，請自備帽子與水。</li>
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">飲水與攤位</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      園內沒有常設商店，飲水建議自備。梅花季與假日會有臨時攤位（多在入口廣場一帶），販售在地梅子製品與小吃；平日請以梅山市區的商店為主，步行約10分鐘。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">其他實用資訊</h2>
+    <div class="mt-4 grid gap-3 text-sm md:grid-cols-3">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5"><p class="font-bold text-pine">照明</p><p class="mt-2 leading-relaxed">入口與主步道有基本照明，山徑與木棧道夜間昏暗，不建議夜遊。</p></div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5"><p class="font-bold text-pine">垃圾</p><p class="mt-2 leading-relaxed">垃圾桶集中在入口，園內請自行帶走垃圾。</p></div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5"><p class="font-bold text-pine">收訊</p><p class="mt-2 leading-relaxed">全區行動網路收訊大致正常，花季人潮多時可能壅塞。</p></div>
+    </div>
+  </section>
+</BaseLayout>
