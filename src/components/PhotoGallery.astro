@@ -1,0 +1,70 @@
+---
+import { PARK_PHOTOS, type ParkPhoto } from "../data/photos";
+
+interface Props {
+  /** 只顯示指定分組；未提供時顯示全部照片 */
+  groups?: string[];
+  /** 桌機每列欄數 */
+  columns?: 2 | 3 | 4;
+  class?: string;
+}
+
+const { groups, columns = 3, class: className = "" } = Astro.props;
+
+const photos = groups?.length
+  ? PARK_PHOTOS.filter((photo) => groups.includes(photo.group))
+  : PARK_PHOTOS;
+
+// 依分組在資料檔中首次出現的順序輸出，避免主題跳動
+const grouped = photos.reduce<{ group: string; items: ParkPhoto[] }[]>((acc, photo) => {
+  const bucket = acc.find((entry) => entry.group === photo.group);
+  if (bucket) bucket.items.push(photo);
+  else acc.push({ group: photo.group, items: [photo] });
+  return acc;
+}, []);
+
+const columnClass = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-2 lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+}[columns];
+---
+
+<div class={className}>
+  {
+    grouped.map(({ group, items }) => (
+      <section class="pt-8 first:pt-0">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="text-lg font-bold text-pine">{group}</h3>
+          <p class="text-xs text-mist">{items.length} 張</p>
+        </div>
+        <ul class:list={["mt-3 grid grid-cols-2 gap-3", columnClass]}>
+          {items.map((photo) => (
+            <li>
+              <figure class="h-full overflow-hidden rounded-2xl border border-pine/15 bg-white">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+                <figcaption class="px-3 py-2 text-xs leading-relaxed text-ink/80">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <p class="mt-6 text-xs leading-relaxed text-mist">
+    共 {photos.length} 張實地照片。部分照片取自 Wikimedia Commons（CC BY／CC BY-SA 授權），拍攝時間已標註於圖說，授權與查核方法見<a
+      href="/about/"
+      class="text-pine underline">關於本站</a>。
+  </p>
+</div>

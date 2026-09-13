@@ -2,12 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import PhotoSpotCard from "../components/PhotoSpotCard.astro";
+import PhotoGallery from "../components/PhotoGallery.astro";
 import { PHOTO_SPOTS } from "../data/park";
 ---
 
 <BaseLayout
-  title="梅山公園拍照點｜四大機位、最佳時間與焦段建議"
-  description="梅山公園最好拍的位置：鳳凰木樹屋平台、梅林主步道、山頂瞭望台與現代文學步道。每個機位標示最佳時段、光線方向、推薦焦段、距入口步行時間與人多時的替代位置。"
+  title="梅山公園拍照點與相片｜四大機位、最佳時間與焦段建議"
+  description="嘉義梅山公園最好拍的位置與相片：鳳凰木樹屋平台、梅林主步道、山頂瞭望台與現代文學步道。每個機位標示最佳時段、光線方向、推薦焦段、距入口步行時間與人多時的替代位置。"
   path="/photo-spots/"
   breadcrumbName="拍照點"
   ogImage="/images/plum-blossom-closeup.jpg"
@@ -16,7 +17,7 @@ import { PHOTO_SPOTS } from "../data/park";
     title="梅山公園拍照點資料庫"
     answer="梅山公園有四個主要機位：梅花季的梅林主步道、初夏的鳳凰木樹屋平台、全年可拍的山頂瞭望台與現代文學步道。花季清晨7點到9點光線最穩、人也最少；上午9點後人潮湧入，各機位都附替代位置。"
     image="/images/lookout-plum-season.jpg"
-    imageAlt="梅花季從瞭望台俯瞰梅林步道、梅山市區與遠山（2025年1月拍攝）"
+    imageAlt="嘉義梅山公園梅花季從瞭望台俯瞰梅林步道、梅山市區與遠山（2025年1月拍攝）"
   />
 
   <section class="mx-auto max-w-6xl px-4 pt-10">
@@ -29,6 +30,14 @@ import { PHOTO_SPOTS } from "../data/park";
         ))
       }
     </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">園區實地相片</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      以下為本站歷次走訪拍攝的照片，依主題分組、圖說標註季節或拍攝時間。可以先看哪一組符合你到訪的季節，再到上方對應的機位規劃角度。
+    </p>
+    <PhotoGallery class="mt-4" />
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-12">

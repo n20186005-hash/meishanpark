@@ -2,12 +2,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import GoogleMap from "../components/GoogleMap.astro";
+import RatingPanel from "../components/RatingPanel.astro";
+import SourcesSection from "../components/SourcesSection.astro";
 import { PARK } from "../data/park";
 ---
 
 <BaseLayout
-  title="梅山公園園區地圖｜入口、廁所、設施、路線與拍照點"
-  description="嘉義梅山公園原創園區示意圖：主入口、停車區、公廁位置、梅林、文學步道、木棧道、樹屋平台與瞭望台，並提供 Google 地圖導航與離線保存建議。"
+  title="梅山公園地圖｜園區導覽圖、入口、廁所與 Google 導航"
+  description="嘉義梅山公園地圖與園區導覽圖：標出三個大門入口、停車場、洗手間、梅林、文學步道、木棧道、樹屋平台與瞭望台位置，附 Google 地圖導航、座標與手機離線保存方式。"
   path="/map/"
   breadcrumbName="園區地圖"
 >
@@ -24,7 +26,7 @@ import { PARK } from "../data/park";
     <figure class="mt-5 overflow-hidden rounded-2xl border border-pine/15 bg-white">
       <img
         src="/daolantu.png"
-        alt="梅山公園導覽圖：綠色主步道（無障礙優先）串連第一、第二、第三大門入口、MS造型遊具廣場、表演廣場與兒童遊戲區；次步道通往梅樹區、文學步道石刻、眺望台、觀景台、空中廊道與樹屋平台；停車場位於第二大門與第三大門附近，洗手間位於梅城風采體驗館旁"
+        alt="嘉義梅山公園導覽圖：綠色主步道（無障礙優先）串連第一、第二、第三大門入口、MS造型遊具廣場、表演廣場與兒童遊戲區；次步道通往梅樹區、文學步道石刻、眺望台、觀景台、空中廊道與樹屋平台；停車場位於第二大門與第三大門附近，洗手間位於梅城風采體驗館旁"
         width="1448"
         height="1086"
         class="h-auto w-full"
@@ -64,6 +66,10 @@ import { PARK } from "../data/park";
       <a href={PARK.appleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">Apple 地圖導航</a>
       <button type="button" id="copy-address" data-address="梅山公園（嘉義縣梅山鄉，台3線旁）" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">複製地址</button>
     </div>
+    <p class="mt-3 text-sm text-mist">
+      完整通訊地址：{PARK.addressFull}（郵遞區號 {PARK.postalCode}）・Plus Code {PARK.plusCode}
+    </p>
+    <RatingPanel class="mt-4" compact />
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-12">
@@ -75,6 +81,9 @@ import { PARK } from "../data/park";
       <li><a href="/facilities/" class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5">廁所與設施</a></li>
     </ul>
   </section>
+
+  <!-- 資料來源（含 Google 評分來源與擷取日期） -->
+  <SourcesSection class="mx-auto max-w-6xl px-4 pt-12" />
 
   <script>
     const btn = document.getElementById("copy-address");

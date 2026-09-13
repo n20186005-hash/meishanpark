@@ -2,11 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { ROUTES } from "../data/park";
+import { AUDIENCE_ROUTES, ITINERARIES, ITINERARY_PICKER } from "../data/itinerary";
 ---
 
 <BaseLayout
-  title="梅山公園步行路線｜30、60、90分鐘三種走法"
-  description="梅山公園走一圈要多久？輕鬆路線30–40分鐘避開階梯、標準路線60–90分鐘走完梅林與瞭望台、攝影路線90–120分鐘按光線排機位，含距離、爬升、階梯比例與廁所位置。"
+  title="梅山公園步行路線｜30、60、90分鐘走法與親子、攝影、無障礙方案"
+  description="梅山公園走一圈要多久？輕鬆路線30–40分鐘避開階梯、標準路線60–90分鐘走完梅林與瞭望台、攝影路線90–120分鐘按光線排機位，另附親子家庭、攝影自然與低體力無障礙三種人群定制路線，以及半日與全日推薦行程。"
   path="/walking-routes/"
   breadcrumbName="步行路線"
 >
@@ -49,6 +50,167 @@ import { ROUTES } from "../data/park";
         </article>
       ))
     }
+  </section>
+
+  <!-- 按人群定制的路線 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">按人群定制的三種走法</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      同一座公園，帶孩子、帶相機、帶長輩需要的是三種完全不同的節奏。下面改用「同行成員」而不是「時間長度」來分流：先找到自己屬於哪一類，再挑上面的時間路線。
+    </p>
+
+    <div class="mt-5 space-y-4">
+      {
+        AUDIENCE_ROUTES.map((route) => (
+          <article
+            id={route.id}
+            class="scroll-mt-24 rounded-2xl border border-pine/15 bg-white p-6 md:p-8"
+          >
+            <h3 class="text-2xl font-bold text-pine">{route.name}</h3>
+            <p class="mt-1 text-sm text-mist">適合：{route.audience}</p>
+            <p class="mt-4 max-w-3xl leading-relaxed">{route.summary}</p>
+
+            <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm md:grid-cols-4">
+              <div>
+                <dt class="text-xs text-mist">建議時間</dt>
+                <dd class="font-medium">{route.duration}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-mist">距離</dt>
+                <dd class="font-medium">{route.distance}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-mist">強度</dt>
+                <dd class="font-medium">{route.intensity}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-mist">動線起點</dt>
+                <dd class="font-medium">入口廣場</dd>
+              </div>
+            </dl>
+
+            <h4 class="mt-6 font-bold">動線順序</h4>
+            <ol class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              {route.stops.map((stop, i) => (
+                <li class="flex items-center gap-2">
+                  <span class="rounded-full bg-cream px-3 py-1.5">{stop}</span>
+                  {i < route.stops.length - 1 && <span aria-hidden="true" class="text-mist">→</span>}
+                </li>
+              ))}
+            </ol>
+
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+              <div>
+                <h4 class="font-bold text-pine">這條路線的重點</h4>
+                <ul class="mt-2 space-y-2 text-sm leading-relaxed">
+                  {route.highlights.map((item) => (
+                    <li class="flex gap-2">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-bold text-pine">需要留意</h4>
+                <ul class="mt-2 space-y-2 text-sm leading-relaxed">
+                  {route.cautions.map((item) => (
+                    <li class="flex gap-2">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-phoenix/50" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-bold text-pine">背包裡要有</h4>
+                <ul class="mt-2 space-y-2 text-sm leading-relaxed">
+                  {route.checklist.map((item) => (
+                    <li class="flex gap-2">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mist/50" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 推薦通用行程 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">推薦通用遊覽路線（半日／全日）</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      半日行程把重點放在園區本身；全日行程則在下午延伸到山線或海線，適合自駕旅客。時間為建議值，請依當日天氣與人潮調整。
+    </p>
+
+    <div class="mt-5 grid gap-4 lg:grid-cols-2">
+      {
+        ITINERARIES.map((plan) => (
+          <article class="rounded-2xl border border-pine/15 bg-white p-6">
+            <h3 class="text-xl font-bold text-pine">{plan.name}</h3>
+            <p class="mt-1 text-sm text-mist">
+              {plan.duration}・適合：{plan.suitable}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed">{plan.summary}</p>
+
+            <ol class="mt-4 space-y-3 text-sm">
+              {plan.steps.map((step) => (
+                <li class="flex gap-3">
+                  <span class="w-14 shrink-0 font-mono text-xs leading-6 text-mist">{step.time}</span>
+                  <span>
+                    <span class="font-medium text-pine">{step.title}</span>
+                    <span class="mt-0.5 block text-ink/80">{step.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <ul class="mt-4 space-y-2 rounded-xl bg-cream p-4 text-sm leading-relaxed">
+              {plan.tips.map((tip) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50" />
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 選擇器 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">不知道怎麼選？看這一張</h2>
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full min-w-[720px] text-left text-sm">
+        <caption class="sr-only">依同行成員挑選梅山公園路線的對照表</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">你的情況</th>
+            <th scope="col" class="px-4 py-3 font-bold">建議組合</th>
+            <th scope="col" class="px-4 py-3 font-bold">原因</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            ITINERARY_PICKER.map((row) => (
+              <tr class="align-top">
+                <th scope="row" class="px-4 py-3 text-left font-bold text-pine">
+                  {row.condition}
+                </th>
+                <td class="whitespace-nowrap px-4 py-3">{row.pick}</td>
+                <td class="px-4 py-3 text-ink/80">{row.reason}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-10">

@@ -1,0 +1,277 @@
+---
+/**
+ * 即時天氣與多日預報（Server Island）
+ * ------------------------------------------------------------------
+ * 這個元件在伺服器端（Cloudflare Worker）取得資料後才輸出 HTML，
+ * 因此不必等瀏覽器下載、執行 JavaScript 就能看到天氣內容，
+ * 對行動網路與省電模式下的旅客更友善。
+ *
+ * 使用方式：
+ *   <WeatherPanel server:defer>
+ *     <div slot="fallback">…載入中的替代內容…</div>
+ *   </WeatherPanel>
+ */
+import { getWeather, describeWeather, type WeatherKind, type WeatherData } from "../lib/weather";
+
+interface Props {
+  variant?: "full" | "compact";
+  class?: string;
+}
+
+const { variant = "full", class: className = "" } = Astro.props;
+
+// 讓瀏覽器與邊緣節點可以短時間重用同一份結果
+Astro.response.headers.set("Cache-Control", "public, max-age=300, s-maxage=900");
+
+let data: WeatherData | null = null;
+try {
+  data = await getWeather();
+} catch {
+  data = null;
+}
+
+const ICONS: Record<WeatherKind, string> = {
+  clear:
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
+  partly:
+    '<circle cx="8" cy="8" r="3"/><path d="M8 2.6v1.6M8 11.8v1.6M2.6 8h1.6M11.8 8h1.6M4.2 4.2l1.1 1.1M10.7 10.7l1.1 1.1M11.8 4.2l-1.1 1.1M5.3 10.7l-1.1 1.1"/><path d="M9 18.5h7.5a3.2 3.2 0 0 0 .3-6.4 4.4 4.4 0 0 0-8.3-1.3A3.5 3.5 0 0 0 9 18.5Z"/>',
+  cloudy:
+    '<path d="M7 18h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 18Z"/>',
+  overcast:
+    '<path d="M6 15.5h9a3.2 3.2 0 0 0 .3-6.4 4.3 4.3 0 0 0-8.1-1.2A3.4 3.4 0 0 0 6 15.5Z"/><path d="M7.5 19h10a3 3 0 0 0 .3-6 4 4 0 0 0-7.6-1.1A3.2 3.2 0 0 0 7.5 19Z"/>',
+  fog: '<path d="M7 13h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 13Z"/><path d="M4.5 17h13M7 20.5h11"/>',
+  drizzle:
+    '<path d="M7 14h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 14Z"/><path d="M9.5 17v1.6M13 17v1.6M16.5 17v1.6"/>',
+  rain: '<path d="M7 13.5h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 13.5Z"/><path d="M9.5 16.5l-1 3.5M13.5 16.5l-1 3.5M17 16.5l-1 3.5"/>',
+  showers:
+    '<path d="M7 13.5h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 13.5Z"/><path d="M9 16.5l-1.2 4M12.5 16.5l-1.2 4M16 16.5l-1.2 4"/>',
+  thunder:
+    '<path d="M7 13h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 13Z"/><path d="M13.5 14.5L11 18.5h2.8L12.3 22l4-5h-2.8l1.1-2.5Z"/>',
+  snow: '<path d="M7 13.5h10a3.5 3.5 0 0 0 .4-7 4.6 4.6 0 0 0-8.8-1.3A3.7 3.7 0 0 0 7 13.5Z"/><path d="M9.5 17v3M8 18.5h3M14.5 17v3M13 18.5h3"/>',
+};
+
+const WEEKDAYS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+
+function weekdayOf(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  return WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()] ?? "";
+}
+
+function monthDayOf(date: string): string {
+  const [, month, day] = date.split("-").map(Number);
+  return `${month}/${day}`;
+}
+
+function hourLabel(time: string): string {
+  return `${Number(time.split("T")[1]?.slice(0, 2) ?? 0)}時`;
+}
+
+const umbrellaStyle: Record<string, string> = {
+  none: "border-pine/20 bg-cream text-ink",
+  backup: "border-pine/25 bg-cream text-ink",
+  yes: "border-phoenix/30 bg-phoenix/10 text-ink",
+  must: "border-phoenix/50 bg-phoenix/15 text-ink",
+};
+
+const umbrellaLabel: Record<string, string> = {
+  none: "不必帶傘",
+  backup: "帶摺傘備用",
+  yes: "建議帶傘",
+  must: "務必帶雨具",
+};
+
+const isCompact = variant === "compact";
+const daily = data?.daily.slice(0, 7) ?? [];
+const hourly = data?.hourly.slice(0, 12) ?? [];
+---
+
+<section
+  class:list={[
+    "rounded-2xl border border-pine/15 bg-white p-5 md:p-6",
+    className,
+  ]}
+  aria-labelledby="weather-heading"
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <h2 id="weather-heading" class="text-xl font-bold text-pine md:text-2xl">
+      梅山公園即時天氣
+    </h2>
+    {
+      data ? (
+        <p class="text-xs text-mist">
+          資料時間 {data.updatedAtText}・園區座標定位
+        </p>
+      ) : (
+        <p class="text-xs text-mist">目前無法連線取得即時資料</p>
+      )
+    }
+  </div>
+
+  {
+    data ? (
+      <>
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div class="flex items-center gap-4">
+            <svg
+              viewBox="0 0 24 24"
+              class="h-12 w-12 shrink-0 text-pine"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={ICONS[describeWeather(data.current.weatherCode).kind]}
+            />
+            <div>
+              <p class="text-3xl font-bold leading-none text-pine">
+                {data.current.temperature.toFixed(1)}<span class="text-lg">°C</span>
+              </p>
+              <p class="mt-1 text-sm font-medium">
+                {describeWeather(data.current.weatherCode).label}
+                <span class="text-mist">・體感 {data.current.apparentTemperature.toFixed(1)}°C</span>
+              </p>
+            </div>
+          </div>
+
+          <dl class="grid flex-1 grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
+            <div>
+              <dt class="text-xs text-mist">相對濕度</dt>
+              <dd class="font-medium">{Math.round(data.current.humidity)}%</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-mist">風速／陣風</dt>
+              <dd class="font-medium">
+                {Math.round(data.current.windSpeed)}／{Math.round(data.current.windGust)} km/h
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-mist">紫外線指數</dt>
+              <dd class="font-medium">{data.current.uvIndex.toFixed(1)}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-mist">今日累積雨量</dt>
+              <dd class="font-medium">{data.daily[0]?.precipitationSum.toFixed(1) ?? "0"} mm</dd>
+            </div>
+          </dl>
+        </div>
+
+        {!isCompact && (
+          <div class="mt-5 grid gap-3 text-sm md:grid-cols-2">
+            <div class:list={["rounded-xl border p-4", umbrellaStyle[data.advice.umbrella] ?? umbrellaStyle.none]}>
+              <p class="font-bold">
+                帶傘建議：{umbrellaLabel[data.advice.umbrella] ?? "留意天氣"}
+              </p>
+              <p class="mt-1.5 leading-relaxed">{data.advice.umbrellaText}</p>
+            </div>
+            <div class="rounded-xl border border-pine/15 bg-cream p-4">
+              <p class="font-bold">步道與穿著</p>
+              <p class="mt-1.5 leading-relaxed">{data.advice.trailText}</p>
+              <p class="mt-1.5 leading-relaxed">{data.advice.clothingText}</p>
+            </div>
+            <div class="rounded-xl border border-pine/15 bg-cream p-4">
+              <p class="font-bold">日照與最佳時段</p>
+              <p class="mt-1.5 leading-relaxed">{data.advice.sunText}</p>
+              <p class="mt-1.5 leading-relaxed">{data.advice.bestWindow}</p>
+            </div>
+            <div class="rounded-xl border border-pine/15 bg-cream p-4">
+              <p class="font-bold">降雨時序與提醒</p>
+              <p class="mt-1.5 leading-relaxed">{data.advice.rainPeakText}</p>
+              {data.advice.extraText && <p class="mt-1.5 leading-relaxed">{data.advice.extraText}</p>}
+            </div>
+          </div>
+        )}
+
+        {isCompact && (
+          <div class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+            <p class:list={["rounded-xl border p-3 leading-relaxed", umbrellaStyle[data.advice.umbrella] ?? umbrellaStyle.none]}>
+              <span class="font-bold">帶傘建議：{umbrellaLabel[data.advice.umbrella] ?? "留意天氣"}</span>
+              <span class="mt-1 block">{data.advice.umbrellaText}</span>
+            </p>
+            <p class="rounded-xl border border-pine/15 bg-cream p-3 leading-relaxed">
+              <span class="font-bold">{data.advice.bestWindow}</span>
+              <span class="mt-1 block">{data.advice.trailText}</span>
+            </p>
+          </div>
+        )}
+
+        {!isCompact && (
+          <>
+            <h3 class="mt-6 text-sm font-bold text-pine">未來 12 小時</h3>
+            <ul class="mt-2 flex gap-2 overflow-x-auto pb-1">
+              {hourly.map((point) => (
+                <li class="w-[68px] shrink-0 rounded-xl border border-pine/15 bg-cream px-2 py-2.5 text-center">
+                  <p class="text-xs text-mist">{hourLabel(point.time)}</p>
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="mx-auto my-1 h-6 w-6 text-pine"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={ICONS[describeWeather(point.weatherCode).kind]}
+                  />
+                  <p class="text-sm font-medium">{Math.round(point.temperature)}°</p>
+                  <p class="text-xs text-mist">{point.precipitationProbability}%</p>
+                </li>
+              ))}
+            </ul>
+
+            <h3 class="mt-6 text-sm font-bold text-pine">未來 7 天</h3>
+            <ul class="mt-2 divide-y divide-pine/10 rounded-xl border border-pine/15">
+              {daily.map((point, index) => (
+                <li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2.5 text-sm">
+                  <span class="w-24 shrink-0 font-medium">
+                    {index === 0 ? "今天" : index === 1 ? "明天" : weekdayOf(point.date)}
+                    <span class="ml-1 text-xs font-normal text-mist">{monthDayOf(point.date)}</span>
+                  </span>
+                  <span class="flex w-32 shrink-0 items-center gap-1.5">
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-5 w-5 shrink-0 text-pine"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      set:html={ICONS[describeWeather(point.weatherCode).kind]}
+                    />
+                    <span>{describeWeather(point.weatherCode).label}</span>
+                  </span>
+                  <span class="w-24 shrink-0">
+                    <span class="text-phoenix">{Math.round(point.tempMax)}°</span>
+                    <span class="text-mist"> / {Math.round(point.tempMin)}°</span>
+                  </span>
+                  <span class="w-20 shrink-0 text-mist">降雨 {point.precipProbabilityMax}%</span>
+                  <span class="hidden text-xs text-mist sm:inline">
+                    紫外線 {point.uvIndexMax.toFixed(0)}・風 {Math.round(point.windMax)} km/h
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <p class="mt-4 text-xs leading-relaxed text-mist">
+          {data.advice.summary}
+          {isCompact ? "" : " 預報為園區座標的區域推估，山區雲霧與午後對流變化快，出發前請再看一次最新資訊。"}
+        </p>
+      </>
+    ) : (
+      <div class="mt-4 rounded-xl border border-pine/15 bg-cream p-4 text-sm leading-relaxed">
+        <p class="font-bold text-pine">即時天氣暫時無法取得</p>
+        <p class="mt-1.5">
+          可能剛好遇到連線尖峰或資料更新中，請稍後重新整理本頁；山區天氣的判斷原則不變：
+          <strong class="font-medium">午後對流發展快，上午出發最保險，雨具與薄外套都放進背包。</strong>
+        </p>
+        <p class="mt-2">
+          你也可以先看<a href="/today/" class="text-pine underline">今日狀況</a>與
+          <a href="/weather/" class="text-pine underline">季節建議</a>安排行程。
+        </p>
+      </div>
+    )
+  }
+</section>

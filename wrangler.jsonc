@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "meishanpark",
+  "main": "dist/_worker.js/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    // 站內有自製 404 頁（src/pages/404.astro），讓未命中的網址顯示它
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // 自訂網域 meishanpark.com 請在 Cloudflare 後台 Workers → Settings → Domains & Routes 綁定，
+  // 或在本檔加入 routes（需該網域已託管在同一帳號）：
+  // "routes": [{ "pattern": "meishanpark.com", "custom_domain": true }]
+  //
+  // 【必做】消除 Search Console 的 http:// 版本曝光：
+  //   Cloudflare 後台 → 該網域 → SSL/TLS → Edge Certificates → 開啟「Always Use HTTPS」，
+  //   或 Rules → Redirect Rules 針對 http 請求做 301 轉到 https。
+  //   這是「主機層級（scheme）導向」，Workers 靜態資產與 _redirects 都無法處理 scheme，
+  //   因此務必在 Zone 層設定；public/_headers 已同步送出 HSTS 標頭。
+}

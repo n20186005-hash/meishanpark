@@ -17,7 +17,7 @@ const { mode = "click", heightClass = "h-[420px]" } = Astro.props;
         title="梅山公園 Google 地圖"
         class="h-full w-full"
         loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
+        referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen
       />
     </div>
@@ -52,7 +52,7 @@ const { mode = "click", heightClass = "h-[420px]" } = Astro.props;
       iframe.className = "h-full w-full absolute inset-0";
       iframe.loading = "lazy";
       iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
       box.replaceChildren(iframe);
     });
   });

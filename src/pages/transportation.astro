@@ -7,29 +7,35 @@ import { PARK } from "../data/park";
 ---
 
 <BaseLayout
-  title="梅山公園交通方式｜自駕、公車與步行入口"
-  description="怎麼去嘉義梅山公園？自駕走國道3號竹崎交流道接台3線約15分鐘；公車可搭嘉義客運往梅山，於梅山站下車步行約10分鐘。含 Google 地圖導航連結。"
+  title="梅山公園交通方式｜梅山交流道怎麼走、公車與停車入口"
+  description="梅山交流道怎麼走？國道3號梅山交流道（279k）下，接縣道162號往梅山約10–15分鐘即達，公園就在台3線旁；也可走竹崎交流道接166縣道。附公車（嘉義客運梅山站下車步行約10分鐘）與位置地圖。"
   path="/transportation/"
   breadcrumbName="交通方式"
 >
   <PageHero
     title="怎麼去梅山公園？"
-    answer="自駕最方便：國道3號竹崎交流道下，接166縣道與台3線往梅山市區，約15分鐘即達，公園就在台3線旁。搭公車可從嘉義市搭嘉義客運往梅山，於梅山站下車後步行約10分鐘。"
+    answer="自駕最方便：國道3號梅山交流道（279k）下，接縣道162號往梅山方向，約10–15分鐘進入梅山市區，公園就在台3線旁；也可從竹崎交流道（290k）接166縣道到達。搭公車可從嘉義市搭嘉義客運往梅山，於梅山站下車後步行約10分鐘。"
   />
 
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <h2 class="text-2xl font-bold text-pine">自駕怎麼走？</h2>
-    <div class="mt-4 grid gap-3 md:grid-cols-2">
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
       <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
-        <p class="font-bold">從國道3號（推薦）</p>
-        <p class="mt-2 text-sm">竹崎交流道下 → 166縣道往竹崎、梅山方向 → 接台3線北上 → 梅山市區東側即見公園與停車區，交流道起約15分鐘。</p>
+        <p class="font-bold text-pine">梅山交流道（279k，推薦）</p>
+        <p class="mt-2 text-sm">國道3號梅山交流道下 → 縣道162號往梅山方向 → 進入梅山市區接台3線 → 市區東側台3線旁即見公園與停車區，交流道起約10–15分鐘。這是「梅山交流道導航」最直接的路線。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
+        <p class="font-bold">竹崎交流道（290k，替代）</p>
+        <p class="mt-2 text-sm">竹崎交流道下 → 166縣道往竹崎、梅山方向 → 接台3線北上 → 梅山市區東側即見公園與停車區，交流道起約15分鐘。梅山交流道壅塞時可改走此線。</p>
       </div>
       <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
         <p class="font-bold">從嘉義市區</p>
         <p class="mt-2 text-sm">沿台1線或159縣道往北，接台3線經民雄、大林往梅山，車程約40–50分鐘。假日花季請預留塞車時間。</p>
       </div>
     </div>
-    <p class="mt-4 text-sm text-mist">導航直接輸入「梅山公園」即可，目的地座標 {PARK.latitude}, {PARK.longitude}。停車細節見<a href="/parking/" class="text-pine underline">停車攻略</a>。</p>
+    <p class="mt-4 text-sm text-mist">
+      導航直接輸入「梅山公園」即可，目的地座標 {PARK.latitude}, {PARK.longitude}；交流道出口請依現場標誌（北上／南下匝道標示「梅山」）擇一駛出。停車細節見<a href="/parking/" class="text-pine underline">停車攻略</a>。
+    </p>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-10">

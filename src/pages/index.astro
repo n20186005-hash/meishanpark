@@ -3,13 +3,72 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StatusBar from "../components/StatusBar.astro";
 import RouteCard from "../components/RouteCard.astro";
 import PhotoSpotCard from "../components/PhotoSpotCard.astro";
-import { PARK, ROUTES, PHOTO_SPOTS, VERIFICATION_LOG } from "../data/park";
+import RatingPanel from "../components/RatingPanel.astro";
+import EntitySection from "../components/EntitySection.astro";
+import FaqSection from "../components/FaqSection.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import WeatherPanel from "../components/WeatherPanel.astro";
+import {
+  CONTENT_META,
+  NEARBY_ATTRACTIONS,
+  PARK,
+  PHOTO_SPOTS,
+  RATING,
+  ROUTES,
+  VERIFICATION_LOG,
+} from "../data/park";
+import { ENTITY, ENTITY_FAQS } from "../data/seo";
+import { AUDIENCE_ROUTES } from "../data/itinerary";
+import { SCIENCE_TOPICS } from "../data/nature";
+
+// 延伸順遊景點（與前三項核心地標區隔，例如海線的東石漁人碼頭）
+const extendedNearby = NEARBY_ATTRACTIONS.slice(3);
 
 const infoCards = [
   { label: "門票", value: "免費", note: "全區開放參觀" },
   { label: "建議停留", value: "60–90 分鐘", note: "輕鬆走約 30–40 分鐘" },
   { label: "主要地形", value: "山坡・木棧道・階梯", note: "入口段平緩" },
   { label: "最佳季節", value: "梅花季・鳳凰花季", note: "12月下旬–1月／5–6月" },
+];
+
+// 訪客最常問的機能，改成「類型中立」的速查（不推薦特定商家）
+const SERVICE_QUICK = [
+  {
+    need: "廁所（WC）",
+    where: "入口廣場旁（含無障礙廁位）與梅林下層各一處",
+    access: "園內步行 1–5 分鐘",
+    note: "山頂與樹屋平台沒有廁所，上山前先使用",
+  },
+  {
+    need: "停車",
+    where: "入口旁平面空間、市區路邊與收費停車空間",
+    access: "步行 1–10 分鐘",
+    note: "花季假日 08:00 後易滿位，可能交通管制",
+  },
+  {
+    need: "餐飲",
+    where: "梅山市區商圈（小吃、麵食、便當、自助餐類型）",
+    access: "步行約 10 分鐘",
+    note: "園內無常設餐廳，山區店家較早休息",
+  },
+  {
+    need: "住宿",
+    where: "梅山市區、竹崎與太平一帶、嘉義市區",
+    access: "車程 0–60 分鐘",
+    note: "梅山房量少，花季與連假請提早預訂",
+  },
+  {
+    need: "商超與伴手禮",
+    where: "市區便利商店、生鮮超市與農會超市類型店家",
+    access: "步行約 10 分鐘",
+    note: "山區沒有大型量販，日用品請在市區補齊",
+  },
+  {
+    need: "加油・充電",
+    where: "平地與台3線沿線加油站；充電站位於竹崎、嘉義市區一帶",
+    access: "車程 5–20 分鐘",
+    note: "往山區後無加油站，園區停車空間無充電設施",
+  },
 ];
 
 const month = new Date().getMonth() + 1; // 建置當下的月份；季節區塊依此切換
@@ -24,15 +83,17 @@ const seasonBlock =
 ---
 
 <BaseLayout
-  title="嘉義梅山公園指南｜最新花況、停車、園區地圖與拍照路線"
-  description="嘉義梅山公園實用指南，整理最新梅花與鳳凰花花況、停車場、園區地圖、洗手間、交通方式、拍照位置及30至90分鐘步行路線。"
+  title={ENTITY.title}
+  description={ENTITY.metaDescription}
   path="/"
+  ogTitle={ENTITY.ogTitle}
+  ogImage="/images/hero-park-overview.jpg"
 >
   <!-- 第一屏：立即決策 -->
   <section class="relative">
     <img
       src="/images/hero-park-overview.jpg"
-      alt="從梅山公園高處俯瞰梅林、步道與梅山市區，遠方為阿里山方向群峰"
+      alt="梅山公園主視覺－嘉義縣梅山鄉山坡公園，俯瞰梅林、步道與梅山市區，遠方為阿里山方向群峰"
       width="1600"
       height="1200"
       fetchpriority="high"
@@ -40,6 +101,9 @@ const seasonBlock =
     />
     <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent"></div>
     <div class="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 pb-8">
+      <p class="mb-2 inline-block rounded-full bg-ink/40 px-3 py-1 text-xs font-medium text-cream/90 backdrop-blur md:text-sm">
+        {PARK.fullName}・{PARK.englishName}
+      </p>
       <h1 class="text-3xl font-bold text-cream drop-shadow md:text-5xl">嘉義梅山公園今天適合去嗎？</h1>
       <p class="mt-2 max-w-2xl text-cream/90 md:text-lg">花況、停車、地圖與拍照路線，一次看懂梅山公園。</p>
       <div class="mt-5 flex flex-wrap gap-2.5">
@@ -53,6 +117,8 @@ const seasonBlock =
 
   <div class="mx-auto -mt-0 max-w-6xl px-4 pt-6">
     <StatusBar />
+    <!-- 最新 Google 評分（來源與擷取日期標示於卡片內） -->
+    <RatingPanel class="mt-4" compact />
   </div>
 
   <!-- 第二屏：核心資訊 -->
@@ -67,6 +133,37 @@ const seasonBlock =
           </div>
         ))
       }
+    </div>
+  </section>
+
+  <!-- 即時天氣：伺服器端渲染的 Server Island，直接回答「要不要帶傘」 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold text-pine">今天的天氣適合上山嗎？</h2>
+      <a href="/weather/" class="text-sm font-medium text-pine underline-offset-2 hover:underline">完整天氣與四季策略 →</a>
+    </div>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      即時觀測、未來 7 日預報與帶傘建議，直接對應「要不要帶傘、步道會不會滑、該怎麼穿、什麼時段去最好」。
+    </p>
+    <div class="mt-5">
+      <WeatherPanel variant="compact" server:defer>
+        <Fragment slot="fallback">
+          <section class="rounded-2xl border border-pine/15 bg-white p-5 md:p-6">
+            <h3 class="text-xl font-bold text-pine">梅山公園即時天氣</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink/80">正在取得最新觀測與預報資料…</p>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              {["現在溫度與體感", "降雨機率與帶傘建議"].map((label) => (
+                <div class="h-20 animate-pulse rounded-xl border border-pine/10 bg-cream p-4">
+                  <p class="text-xs text-mist">{label}</p>
+                </div>
+              ))}
+            </div>
+            <p class="mt-4 rounded-xl border border-pine/15 bg-cream p-4 text-sm leading-relaxed">
+              等待資料的同時，先記住原則：<strong class="font-medium">山區午後對流發展快，上午出發最保險；雨具與薄外套請固定放進背包。</strong>
+            </p>
+          </section>
+        </Fragment>
+      </WeatherPanel>
     </div>
   </section>
 
@@ -96,6 +193,31 @@ const seasonBlock =
     <h2 class="text-2xl font-bold text-pine">三種走法，挑一條就出發</h2>
     <div class="mt-5 grid gap-4 md:grid-cols-3">
       {ROUTES.map((route) => <RouteCard route={route} />)}
+    </div>
+  </section>
+
+  <!-- 按人群選走法（親子／攝影／低體力） -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold text-pine">帶孩子、帶相機、帶長輩，走法不一樣</h2>
+      <a href="/walking-routes/" class="text-sm font-medium text-pine underline-offset-2 hover:underline">人群路線與半日／全日行程 →</a>
+    </div>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      上面三條路線依「時間長度」分流；這裡改依「同行成員」分流，先找到自己屬於哪一類，再挑時間版本。
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {
+        AUDIENCE_ROUTES.map((route) => (
+          <a
+            href={`/walking-routes/#${route.id}`}
+            class="rounded-2xl border border-pine/15 bg-white p-5 transition hover:border-pine/40"
+          >
+            <p class="font-bold text-pine">{route.name}</p>
+            <p class="mt-1 text-xs text-mist">{route.duration}・{route.intensity}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink/80">{route.summary}</p>
+          </a>
+        ))
+      }
     </div>
   </section>
 
@@ -152,20 +274,89 @@ const seasonBlock =
     </div>
   </section>
 
+  <!-- 訪客服務與周邊機能（類型中立，不推薦特定商家） -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold text-pine">廁所、停車、吃住與補給，先看這一張</h2>
+      <a href="/services/" class="text-sm font-medium text-pine underline-offset-2 hover:underline">完整訪客服務 →</a>
+    </div>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      只整理「機能類型與距離」，不推薦特定商家。園區內沒有常設餐廳與商店，用餐、購物、住宿、加油或充電都要回到梅山市區，或往竹崎、嘉義市區處理。
+    </p>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        SERVICE_QUICK.map((item) => (
+          <div class="rounded-2xl border border-pine/15 bg-white p-4">
+            <p class="font-bold text-pine">{item.need}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/80">{item.where}</p>
+            <p class="mt-2 text-xs leading-relaxed text-mist">{item.access}・{item.note}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
   <!-- 第八屏：歷史與文學 -->
   <section class="mx-auto max-w-6xl px-4 pt-12">
     <div class="rounded-2xl border border-pine/15 bg-white p-6 md:p-8">
       <h2 class="text-2xl font-bold text-pine">一座從日治時期走來的山坡公園</h2>
       <p class="mt-4 max-w-3xl leading-relaxed">
-        梅山公園位於梅山市區東側山坡，園內遍植梅樹，日治時期即以賞梅聞名，戰後整建為公園，至今仍是南台灣代表性的賞梅地點之一。2014年起園內設置「梅山現代文學步道」，將嘉義在地作家的詩文刻於石板，沿坡而上，讓賞花之外多了一條可以慢慢讀的路。
+        梅山公園所在的山坡，早在清代就以「梅坑月霽」之名列入諸羅八景——意思是梅樹成林的山谷，在月夜裡格外清朗。這說明此地的植梅與賞景傳統，遠早於公園的闢建。日治昭和九年（1934 年），時任小梅庄庄長江德樹自外地移植約三千株梅花至此，把零散的植栽變成整片山坡的景觀，奠定今日「滿山白梅」的規模。
       </p>
-      <p class="mt-3 font-serif text-lg text-wood">梅影、石刻與山風，是梅山公園最安靜的三樣風景。</p>
+      <p class="mt-3 max-w-3xl leading-relaxed">
+        戰後由地方接手整建，歷經風災與九二一地震後修復，園區逐步形成現在的樣貌：約三千株梅樹的梅林、環繞老鳳凰木的樹屋平台、上行的木棧道，以及能眺望梅山市區與群峰的山頂瞭望台。2014 年再添「梅山現代文學步道」，把嘉義在地作家的詩文刻進山坡，讓這座公園在賞花之外多了一層文學身世。
+      </p>
+
+      <h3 class="mt-6 font-bold text-pine">「梅山」這個名字怎麼來的？</h3>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+        此地舊稱「糜仔坑」，後寫作「梅仔坑」，日治時期設「小梅庄」，1946 年改稱「梅山鄉」。名稱由來有幾種流傳說法，文獻上並無單一定論：
+      </p>
+      <div class="mt-4 grid gap-3 md:grid-cols-3">
+        <div class="rounded-xl bg-cream p-4">
+          <p class="font-bold text-pine">米糕粥（糜仔）說</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink/80">先民沿溪谷開墾，以米糕粥（台語「糜仔」）充飢，地名因而得名。</p>
+        </div>
+        <div class="rounded-xl bg-cream p-4">
+          <p class="font-bold text-pine">梅花說</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink/80">溪谷一帶早期即植有梅樹，「糜仔坑」後來被雅化為同音的「梅仔坑」。</p>
+        </div>
+        <div class="rounded-xl bg-cream p-4">
+          <p class="font-bold text-pine">松竹梅的故事</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink/80">地方相傳早年以「松、竹、梅」為喻，取其「梅」字為雅稱，屬傳說版本。</p>
+        </div>
+      </div>
+
+      <p class="mt-5 font-serif text-lg text-wood">梅影、石刻與山風，是梅山公園最安靜的三樣風景。</p>
       <div class="mt-5 flex flex-wrap gap-3">
-        <a href="/history/" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">完整歷史</a>
+        <a href="/history/" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">完整歷史與地名傳說</a>
         <a href="/literary-trail/" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">現代文學步道</a>
       </div>
     </div>
   </section>
+
+  <!-- 自然科普 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold text-pine">看懂這座山的自然與責任</h2>
+      <a href="/nature/" class="text-sm font-medium text-pine underline-offset-2 hover:underline">完整自然科普 →</a>
+    </div>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      這座公園位於淺山丘陵帶，是山與平原、人與林地、季節花季與日常使用三種交界重疊的地方。以下主題以「一句重點＋背景＋現場觀察」撰寫，讓你在現場看得懂，而不是背知識。
+    </p>
+    <ul class="mt-5 grid gap-3 md:grid-cols-2">
+      {
+        SCIENCE_TOPICS.slice(0, 4).map((topic) => (
+          <li class="rounded-2xl border border-pine/15 bg-white p-5">
+            <p class="font-bold text-pine">{topic.title}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">{topic.lead}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 實體區塊：About／Location／Landmarks／History＋評分來源 -->
+  <EntitySection />
 
   <!-- 第九屏：附近行程 -->
   <section class="mx-auto max-w-6xl px-4 pt-12">
@@ -184,6 +375,42 @@ const seasonBlock =
         <p class="mt-2 text-sm leading-relaxed text-ink/80">往瑞里方向的山區景點，春季有紫藤與螢火蟲，與梅山公園同一條上山動線。</p>
       </div>
     </div>
+    <p class="mt-4 text-sm leading-relaxed">
+      想把上面幾個點排成一天？見<a href="/day-trip/" class="font-medium text-pine underline underline-offset-2">嘉義一日遊路線規劃</a>（山線太平雲梯、海線東石漁人碼頭），含時間表與車程。
+    </p>
+  </section>
+
+  <!-- 延伸順遊：嘉義海線與其他景點 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">嘉義其他順遊景點</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      梅山公園位於嘉義縣山線，若時間充裕，可以把行程延伸到海線，安排「上午山線、下午海線」的一日遊。
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      {
+        extendedNearby.map((item) => (
+          <article class="rounded-2xl border border-pine/15 bg-white p-5">
+            <p class="font-bold text-pine">{item.name}</p>
+            {item.nameEn && <p class="text-xs text-mist" lang="en">{item.nameEn}</p>}
+            <p class="mt-1.5 text-xs text-mist">{item.drive}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">{item.description}</p>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {item.tags.map((tag) => (
+                <li class="rounded-full bg-cream px-2.5 py-0.5 text-xs text-ink/70">{tag}</li>
+              ))}
+            </ul>
+            {item.url && (
+              <a href={item.url} target="_blank" rel="noopener noreferrer nofollow" class="mt-3 inline-block text-sm font-medium text-pine underline underline-offset-2">
+                在 Google 地圖查看位置 →
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-3 text-xs leading-relaxed text-mist">
+      車程為一般路況估計值，花季與連續假日山區易壅塞，請預留彈性時間；即時路況請以公路總局與現場標誌為準。
+    </p>
   </section>
 
   <!-- 第十屏：可信度 -->
@@ -206,4 +433,15 @@ const seasonBlock =
       </ul>
     </div>
   </section>
+
+  <!-- 常見問題（同時輸出 FAQPage 結構化資料） -->
+  <FaqSection
+    title="梅山公園常見問題"
+    intro={`以下為訪客最常問的問題，也對應本頁與 Google 搜尋的問答內容。目前 Google 地圖評分為 ${RATING.value}／${RATING.scaleMax}（${RATING.reviewCountText} 則評論，擷取於 ${RATING.capturedAtText}）。`}
+    faqs={ENTITY_FAQS}
+    dateModified={CONTENT_META.reviewedAt}
+  />
+
+  <!-- 資料來源與授權（E-E-A-T） -->
+  <SourcesSection class="mx-auto max-w-6xl px-4 pt-12" />
 </BaseLayout>

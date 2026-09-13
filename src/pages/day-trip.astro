@@ -1,0 +1,242 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import { NEARBY_ATTRACTIONS, PARK } from "../data/park";
+
+const year = new Date().getFullYear();
+
+/**
+ * 一日遊路線規劃。
+ * 山線動線與交通節點以嘉義縣文化觀光局公告路線為準：
+ * 國道3號梅山交流道（279K）→ 縣道162 進梅山市區；往太平方向續行 149縣道 → 162甲縣道。
+ */
+const ROUTE_PLANS = [
+  {
+    id: "mountain",
+    name: "山線一日遊",
+    tag: "賞梅・老街・雲梯",
+    lead: "梅山公園賞梅 → 市區老街與玉虛宮 → 太平雲梯、太平老街",
+    drive: "全程自駕約 40 分鐘的區間車程，山路彎道多",
+    bestFor: "想在一天內收集梅山山線主要景點、不介意山路彎道的旅客",
+    steps: [
+      { time: "08:00", title: "梅山公園", detail: "上午光線與體感最好，先走完梅林、文學步道與瞭望台，約 60–90 分鐘。" },
+      { time: "10:00", title: "梅山市區・老街與玉虛宮", detail: "步行約 10 分鐘回到市區，主祀北極玄天上帝的玉虛宮與老街小吃在同一段動線上。" },
+      { time: "11:30", title: "市區午餐", detail: "以小吃、麵食、便當等日常餐飲類型為主，避開 12:00 尖峰。" },
+      { time: "13:00", title: "太平雲梯・太平老街", detail: "沿 149縣道轉 162甲縣道經著名的 36 彎上山，海拔約 1000 公尺，是全台海拔最高的景觀吊橋。" },
+      { time: "16:30", title: "回程", detail: "山區午後易起霧與降雨，開車請開頭燈並保留彈性時間。" },
+    ],
+  },
+  {
+    id: "sea",
+    name: "海線一日遊",
+    tag: "上山賞花・下海看夕陽",
+    lead: "上午梅山公園 → 中午市區用餐 → 下午東石漁人碼頭看海看夕陽",
+    drive: "梅山往西接台82線到東石，約 50–60 分鐘車程",
+    bestFor: "想同時體驗嘉義山線與海線、帶著孩子看海吃海鮮的家庭",
+    steps: [
+      { time: "08:00", title: "梅山公園", detail: "趁上午人少、光線好，把主要園區走完。" },
+      { time: "10:30", title: "梅山市區補給", detail: "補充飲水與行動糧，買梅子伴手禮。" },
+      { time: "11:30", title: "市區午餐", detail: "在山線用餐後再往海線出發，避免下午時間不足。" },
+      { time: "13:30", title: "東石漁人碼頭", detail: "車程約 50–60 分鐘，可看漁港景觀、海鮮市集與濱海步道。" },
+      { time: "17:00", title: "看夕陽、回程", detail: "東石以落日聞名，抓日落前 40 分鐘抵達海堤視野最好。" },
+    ],
+  },
+] as const;
+
+const ldJson = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  name: "嘉義梅山一日遊：山線賞梅與海線看夕陽",
+  description:
+    "以嘉義梅山公園為起點的一日遊規劃，串聯梅山老街、梅山玉虛宮、太平雲梯與東石漁人碼頭，含半日與全日行程、交通與停車建議。",
+  touristType: ["親子家庭", "攝影愛好者", "自助旅行"],
+  itinerary: {
+    "@type": "ItemList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, item: { "@type": "TouristAttraction", name: "梅山公園" } },
+      { "@type": "ListItem", position: 2, item: { "@type": "TouristAttraction", name: "梅山老街與市區小吃" } },
+      { "@type": "ListItem", position: 3, item: { "@type": "TouristAttraction", name: "梅山玉虛宮" } },
+      { "@type": "ListItem", position: 4, item: { "@type": "TouristAttraction", name: "太平雲梯" } },
+      { "@type": "ListItem", position: 5, item: { "@type": "TouristAttraction", name: "東石漁人碼頭" } },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title={`嘉義一日遊｜梅山公園＋太平雲梯＋東石漁人碼頭路線（${year}）`}
+  description="嘉義一日遊怎麼排？以梅山公園為起點，規劃山線（老街、玉虛宮、太平雲梯）與海線（東石漁人碼頭看夕陽）兩條一日遊路線，附時間表、車程、交通與停車建議，串聯嘉義山線與海線。"
+  path="/day-trip/"
+  breadcrumbName="嘉義一日遊"
+>
+  <PageHero
+    title="嘉義一日遊：山線賞梅，海線看夕陽"
+    answer="以梅山公園為起點，上午走完園區（60–90 分鐘），中午回梅山市區用餐；下午二選一：山線往太平雲梯、太平老街（約 40 分鐘車程），或海線往東石漁人碼頭看海與夕陽（約 50–60 分鐘車程）。"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h2 class="text-2xl font-bold text-pine">兩條一日遊路線，怎麼選？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      兩條路線的上午都一樣：先走梅山公園。差別在下午要往山裡走，還是往海邊走。下表先用一張表幫你決定。
+    </p>
+    <div class="mt-5 overflow-x-auto">
+      <table class="w-full min-w-[640px] border-collapse text-sm">
+        <thead>
+          <tr class="bg-cream text-left">
+            <th class="border border-pine/15 px-4 py-3 font-medium">比較項目</th>
+            <th class="border border-pine/15 px-4 py-3 font-medium">山線一日遊</th>
+            <th class="border border-pine/15 px-4 py-3 font-medium">海線一日遊</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-pine/15 px-4 py-3 font-medium">下午去處</td>
+            <td class="border border-pine/15 px-4 py-3">太平雲梯、太平老街</td>
+            <td class="border border-pine/15 px-4 py-3">東石漁人碼頭</td>
+          </tr>
+          <tr>
+            <td class="border border-pine/15 px-4 py-3 font-medium">單程車程</td>
+            <td class="border border-pine/15 px-4 py-3">約 40 分鐘（山路 36 彎）</td>
+            <td class="border border-pine/15 px-4 py-3">約 50–60 分鐘（台82線）</td>
+          </tr>
+          <tr>
+            <td class="border border-pine/15 px-4 py-3 font-medium">亮點</td>
+            <td class="border border-pine/15 px-4 py-3">海拔約 1000 公尺的雲端吊橋與老街</td>
+            <td class="border border-pine/15 px-4 py-3">漁港、海鮮市集與夕陽</td>
+          </tr>
+          <tr>
+            <td class="border border-pine/15 px-4 py-3 font-medium">適合</td>
+            <td class="border border-pine/15 px-4 py-3">想拍山景、不怕暈車</td>
+            <td class="border border-pine/15 px-4 py-3">親子、想看海吃海鮮</td>
+          </tr>
+          <tr>
+            <td class="border border-pine/15 px-4 py-3 font-medium">天候影響</td>
+            <td class="border border-pine/15 px-4 py-3">午後易起霧、降雨，山路濕滑</td>
+            <td class="border border-pine/15 px-4 py-3">午後海風強、紫外線高</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        ROUTE_PLANS.map((plan) => (
+          <div id={plan.id} class="scroll-mt-24 rounded-2xl border border-pine/15 bg-white p-5 md:p-6">
+            <p class="text-xs font-medium text-mist">{plan.tag}</p>
+            <h2 class="mt-1 text-xl font-bold text-pine">{plan.name}</h2>
+            <p class="mt-2 text-sm font-medium leading-relaxed">{plan.lead}</p>
+            <p class="mt-1 text-xs leading-relaxed text-mist">交通：{plan.drive}</p>
+            <ol class="mt-4 space-y-3">
+              {plan.steps.map((step) => (
+                <li class="flex gap-3">
+                  <span class="mt-0.5 w-14 shrink-0 text-xs font-bold text-wood">{step.time}</span>
+                  <span>
+                    <span class="text-sm font-medium">{step.title}</span>
+                    <span class="mt-0.5 block text-sm leading-relaxed text-ink/80">{step.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-4 rounded-xl bg-cream p-3 text-xs leading-relaxed">適合：{plan.bestFor}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">只有半天，也可以這樣排</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      若時間有限，建議把重點放在園區本身。半日約 3–4 小時可走完梅林、文學步道、木棧道、樹屋平台與瞭望台，再回市區用餐；完整時間表見
+      <a href="/walking-routes/" class="text-pine underline">步行路線與行程建議</a>。
+    </p>
+    <div class="mt-5 grid gap-3 md:grid-cols-3">
+      <a href="/walking-routes/" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">半日 / 全日行程表</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink/80">含時間軸、用餐與延伸景點建議，可依體力調整。</p>
+      </a>
+      <a href="/photo-spots/" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">拍照機位與時間</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink/80">四大機位的最佳時段、光線與焦段，適合攝影型旅客。</p>
+      </a>
+      <a href="/today/" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">出發前看今日狀況</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink/80">花況、天氣影響、停車與步道狀態，每週更新、花季加密。</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">怎麼到梅山公園？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      自駕從國道3號 <strong class="font-medium">梅山交流道（279K）</strong> 下，接縣道162往梅山方向，約 10–15 分鐘進入梅山市區，公園就在台3線旁；梅山交流道壅塞時可改走竹崎交流道（290K）。大眾運輸可從嘉義市搭嘉義客運往梅山，於梅山站下車後步行約 10 分鐘。
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a
+        href={PARK.googleMapsDir}
+        class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark"
+        rel="noopener">Google 地圖導航</a
+      >
+      <a
+        href="/transportation/"
+        class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">完整交通方式</a
+      >
+      <a
+        href="/parking/"
+        class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">停車與花季管制</a
+      >
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">順遊景點一覽</h2>
+    <ul class="mt-5 grid gap-3 md:grid-cols-2">
+      {
+        NEARBY_ATTRACTIONS.map((attraction) => (
+          <li class="rounded-2xl border border-pine/15 bg-white p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <p class="font-bold text-pine">{attraction.name}</p>
+              <p class="text-xs text-mist">{attraction.drive}</p>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {attraction.tags.map((tag) => (
+                <span class="rounded-full bg-cream px-2 py-0.5 text-xs text-mist">{tag}</span>
+              ))}
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">{attraction.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">花季怎麼搭配一日遊？</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      梅山公園的花季集中在每年 12 月下旬至 1 月（梅花）與 5–6 月（鳳凰花）。花季假日建議更早出發、並把太平雲梯等熱門景點排在上午人少的時段；實際花況請以
+      <a href="/plum-blossom/" class="text-pine underline">梅花攻略</a>與
+      <a href="/today/" class="text-pine underline">今日狀況</a>為準，行程再依天氣微調。
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a
+        href="/plum-blossom/"
+        class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">梅花花期與花況</a
+      >
+      <a
+        href="/phoenix-flower/"
+        class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">鳳凰花攻略</a
+      >
+      <a
+        href="/weather/"
+        class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">天氣與季節建議</a
+      >
+    </div>
+  </section>
+
+  <SourcesSection />
+
+  <script type="application/ld+json" set:html={JSON.stringify(ldJson)} />
+</BaseLayout>

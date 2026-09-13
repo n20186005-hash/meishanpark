@@ -2,22 +2,64 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StatusBar from "../components/StatusBar.astro";
 import VerificationBadge from "../components/VerificationBadge.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import WeatherPanel from "../components/WeatherPanel.astro";
 import today from "../data/today.json";
-import { VERIFICATION_LOG } from "../data/park";
+import { CONTENT_META, PARK, VERIFICATION_LOG } from "../data/park";
 ---
 
 <BaseLayout
-  title="梅山公園今日狀況｜花況、天氣影響、停車與步道狀態"
-  description="嘉義梅山公園今日建議、梅花與鳳凰花最新花況、步道與停車狀態，標示查核日期、資料來源與可信度，每週更新、花季加密更新。"
+  title="梅山公園今日狀況｜最新花況、天氣、停車與步道狀態"
+  description="嘉義梅山公園今日建議：梅花與鳳凰花最新花況、即時天氣與帶傘建議、停車與步道狀態。標示查核日期、資料來源與可信度，每週更新、花季加密更新。"
   path="/today/"
   breadcrumbName="今日狀況"
+  dateModified={CONTENT_META.reviewedAt}
 >
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <h1 class="text-3xl font-bold text-pine md:text-4xl">梅山公園今日狀況</h1>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a
+        href={`https://www.google.com/maps/dir/?api=1&destination=${PARK.latitude},${PARK.longitude}`}
+        class="min-h-[48px] rounded-full bg-pine px-6 py-3 text-sm font-medium text-cream hover:bg-pine-dark"
+        rel="noopener"
+        >一鍵導航到梅山公園</a
+      >
+      <a
+        href="/map/"
+        class="min-h-[48px] rounded-full border border-pine/40 px-6 py-3 text-sm font-medium text-pine hover:bg-pine/5">園區導覽圖</a
+      >
+      <a
+        href="/parking/"
+        class="min-h-[48px] rounded-full border border-pine/40 px-6 py-3 text-sm font-medium text-pine hover:bg-pine/5">停車攻略</a
+      >
+      <a
+        href="/weather/"
+        class="min-h-[48px] rounded-full border border-pine/40 px-6 py-3 text-sm font-medium text-pine hover:bg-pine/5">天氣與季節</a
+      >
+    </div>
     <p class="mt-4 max-w-3xl rounded-2xl border-l-4 border-pine bg-white/70 p-4 leading-relaxed">
       {today.summary}
     </p>
     <div class="mt-6"><StatusBar /></div>
+  </section>
+
+  <!-- 即時天氣（Server Island）：把「今日狀況」與實際天氣放在同一頁判斷 -->
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <WeatherPanel variant="compact" server:defer>
+      <Fragment slot="fallback">
+        <section class="rounded-2xl border border-pine/15 bg-white p-5 md:p-6">
+          <h2 class="text-xl font-bold text-pine md:text-2xl">梅山公園即時天氣</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink/80">正在取得最新觀測與預報資料…</p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {["現在溫度與體感", "降雨機率與帶傘建議"].map((label) => (
+              <div class="h-20 animate-pulse rounded-xl border border-pine/10 bg-cream p-4">
+                <p class="text-xs text-mist">{label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </Fragment>
+    </WeatherPanel>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-10">
@@ -73,4 +115,7 @@ import { VERIFICATION_LOG } from "../data/park";
       }
     </ul>
   </section>
+
+  <!-- 資料來源（含 Google 評分來源與擷取日期） -->
+  <SourcesSection class="mx-auto max-w-6xl px-4 pt-12" />
 </BaseLayout>

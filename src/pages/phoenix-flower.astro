@@ -2,20 +2,22 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import VerificationBadge from "../components/VerificationBadge.astro";
+import { CONTENT_META } from "../data/park";
 ---
 
 <BaseLayout
-  title="梅山公園鳳凰花攻略｜樹屋平台、花期與機位"
-  description="梅山公園鳳凰花在哪裡？樹屋平台旁的老鳳凰木5月下旬至6月中旬盛開，橘紅花冠與木棧平台同框是招牌畫面。整理花期規律、最佳拍攝時段與替代機位。"
+  title="梅山公園鳳凰花攻略｜樹屋平台花期、花況與拍攝機位"
+  description="嘉義梅山公園鳳凰花在哪裡？樹屋平台旁的老鳳凰木5月下旬至6月中旬盛開，橘紅花冠與木棧平台同框是招牌畫面。整理花期規律、最佳拍攝時段與替代機位。"
   path="/phoenix-flower/"
   breadcrumbName="鳳凰花攻略"
   ogImage="/images/phoenix-flower.jpg"
+  dateModified={CONTENT_META.reviewedAt}
 >
   <PageHero
     title="梅山公園鳳凰花攻略"
     answer="梅山公園的鳳凰花集中在樹屋平台周邊，老鳳凰木每年5月下旬到6月中旬盛開，橘紅色花冠環繞木棧平台，是園區初夏最具代表性的畫面。上午7點到9點側光最好拍，本季花期已於6月下旬結束。"
     image="/images/phoenix-flower.jpg"
-    imageAlt="鳳凰木枝頭的橘紅色鳳凰花與羽狀複葉，背景為天空"
+    imageAlt="嘉義梅山公園鳳凰木枝頭的橘紅色鳳凰花與羽狀複葉，背景為天空"
     verifiedType="history"
   />
 

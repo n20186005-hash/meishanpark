@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { VERIFICATION_LOG } from "../data/park";
+import RatingPanel from "../components/RatingPanel.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import { AUTHORITY_LINKS, PARK, RATING, VERIFICATION_LOG } from "../data/park";
 ---
 
 <BaseLayout
@@ -44,9 +46,35 @@ import { VERIFICATION_LOG } from "../data/park";
       }
     </ul>
 
+    <h2 class="mt-8 text-2xl font-bold text-pine">評分與評論數怎麼來的？</h2>
+    <p class="mt-3 text-sm">
+      頁面上的評分與評論數直接引用 {RATING.sourceName}（{RATING.sourceNameEn}）使用者評論的公開資料，並標示擷取日期，本站不代填、不修改、也不提供自己的評分。評分會隨旅客評論持續變動，若要確認最新數字，請點選卡片上的來源連結。
+    </p>
+    <RatingPanel class="mt-4" />
+
+    <h2 class="mt-8 text-2xl font-bold text-pine">地理實體與地址</h2>
+    <p class="mt-3 text-sm">
+      本站介紹的梅山公園位於{PARK.country}{PARK.addressRegion}{PARK.addressLocality}，通訊地址為 {PARK.addressFull}（郵遞區號 {PARK.postalCode}），
+      Google Plus Code 為 {PARK.plusCode}，座標 {PARK.latitude}, {PARK.longitude}。名稱相近的玉山國家公園「梅山遊客中心」位於高雄市桃源區，兩者並非同一地點。
+    </p>
+    <p class="mt-3 text-sm">
+      官方公告與區域旅遊資訊，請參考
+      {
+        AUTHORITY_LINKS.map((link, i) => (
+          <>
+            {i > 0 && "、"}
+            <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-pine underline">{link.label}</a>
+          </>
+        ))
+      }
+      。
+    </p>
+
     <h2 class="mt-8 text-2xl font-bold text-pine">聯絡與修正</h2>
     <p class="mt-3">
       內容有誤、現場狀況改變，或你有更好的照片願意提供，請透過<a href="/report/" class="text-pine underline">資訊修正頁</a>告訴我們，我們會在下一次查核時處理並記錄在查核日誌。
     </p>
   </section>
+
+  <SourcesSection class="mx-auto max-w-3xl px-4 pt-12" />
 </BaseLayout>

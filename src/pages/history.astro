@@ -1,45 +1,108 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import SourcesSection from "../components/SourcesSection.astro";
 ---
 
 <BaseLayout
-  title="梅山公園歷史｜從日治賞梅名所到文學山城公園"
-  description="梅山公園的百年身世：日治時期闢建賞梅、戰後整建為公園、九二一後重修，再到2014年現代文學步道啟用。理解這座山坡公園為什麼種了三千株梅樹。"
+  title="梅山公園歷史｜從糜仔坑、梅坑月霽到現代文學步道"
+  description="梅山公園的百年身世：舊稱糜仔坑與梅仔坑的命名傳說、清領時期「梅坑月霽」名列諸羅八景、1934年小梅庄庄長江德樹移植三千株梅花、戰後整建、九二一後重修，到2014年現代文學步道啟用。"
   path="/history/"
   breadcrumbName="梅山公園歷史"
   ogImage="/images/park-panorama-2005.jpg"
 >
   <PageHero
     title="梅山公園歷史"
-    answer="梅山公園闢建於日治時期，以滿山梅樹聞名，是南台灣代表性賞梅地點；戰後多次整建，現有木棧道、樹屋平台與觀景設施，2014年再添現代文學步道，成為結合賞花、展望與文學的山坡公園。"
+    answer="梅山公園所在的山坡，清代就以「梅坑月霽」名列諸羅八景之一；日治昭和九年（1934年），小梅庄庄長江德樹移植約三千株梅花，奠定今日賞梅名所的規模。戰後由地方接手整建，歷經風災與九二一地震後修復，園區逐步形成梅林、木棧道、樹屋平台與山頂瞭望台的樣貌，2014年再添現代文學步道，成為結合賞花、展望與文學的山坡公園。"
     image="/images/park-panorama-2005.jpg"
     imageAlt="2005年拍攝的梅山公園園景，可見當時的園內步道與植栽"
     verifiedType="history"
   />
 
   <section class="mx-auto max-w-3xl px-4 pt-8 leading-relaxed">
-    <h2 class="text-2xl font-bold text-pine">為什麼這裡叫梅山？</h2>
+    <h2 class="text-2xl font-bold text-pine">為什麼這裡叫「梅山」？</h2>
     <p class="mt-3">
-      梅山舊稱「梅仔坑」，地名與梅樹的淵源說法不一，但山坡植梅的傳統確實久遠。日治時期地方在市街東側山坡闢建公園、廣植梅樹，寒冬白梅滿山，「梅坑梅林」自此成為地方風景的代名詞，也奠定了今日公園的雛形。
+      梅山的地名演變，本身就是一段移民與地形的故事。這個區域在清領時期舊稱「糜仔坑」，後來寫作「梅仔坑」；日治時期設「小梅庄」，1946 年才改稱「梅山鄉」並沿用至今。從「糜仔坑」到「梅山」，中間至少有三種流傳的說法：
     </p>
+    <div class="mt-4 space-y-3">
+      <div class="rounded-xl border border-pine/15 bg-white p-4">
+        <p class="font-bold text-pine">一、米糕粥（糜仔）說</p>
+        <p class="mt-1.5 text-sm">
+          早期先民沿溪谷開墾，沿途以米糕粥（台語「糜仔」）充飢，地名因此得名「糜仔坑」。這種以生活景象命名的模式，在台灣地名中相當常見。
+        </p>
+      </div>
+      <div class="rounded-xl border border-pine/15 bg-white p-4">
+        <p class="font-bold text-pine">二、梅花說</p>
+        <p class="mt-1.5 text-sm">
+          另一說認為溪谷一帶原生或早期即植有梅樹，「糜仔坑」後來被雅化為同音的「梅仔坑」，地名與梅花的連結自此建立。
+        </p>
+      </div>
+      <div class="rounded-xl border border-pine/15 bg-white p-4">
+        <p class="font-bold text-pine">三、松竹梅的故事</p>
+        <p class="mt-1.5 text-sm">
+          地方也流傳一則說法：早年有以「松、竹、梅」為名或為喻的兄弟與地方人士，取其「梅」字為地名，讓原本音近的字轉為雅稱。這類說法帶有地方傳說的色彩，難以查證，卻是老一輩口中常見的故事版本。
+        </p>
+      </div>
+    </div>
+    <p class="mt-4 rounded-xl bg-cream p-4 text-sm leading-relaxed">
+      地名來源在文獻上並沒有單一定論。對旅人而言，重點是理解這件事：<strong class="font-medium">「梅山」的梅，既是地形與生活的產物，也是後來被刻意經營出來的地方意象</strong>；而公園正是這個意象最具體的所在。
+    </p>
+
+    <h2 class="mt-8 text-2xl font-bold text-pine">「梅坑月霽」：清代就已被寫進風景</h2>
+    <p class="mt-3">
+      早在清代，這個山坡就以「梅坑月霽」之名列入諸羅八景——意指梅樹成林的山谷在月夜裡清朗透亮。這說明兩件事：第一，此地的植梅與賞景傳統遠早於公園的闢建；第二，它從一開始就不是單純的果園，而是被當作風景看待的地方。
+    </p>
+    <p class="mt-3">
+      到了日治時期，地方在市街東側山坡正式闢建公園。昭和九年（1934 年），時任小梅庄庄長江德樹自外地移植約三千株梅花至此，讓賞梅從零散的植栽變成整片山坡的景觀，也奠定了今日「滿山白梅」的規模基礎。
+    </p>
+
     <h2 class="mt-8 text-2xl font-bold text-pine">戰後到現在</h2>
     <p class="mt-3">
-      戰後公園由地方接手整建，陸續增設步道、涼亭與觀景設施；歷經風災與九二一地震後的修復，園區逐步形成現在的樣貌：約三千株梅樹的梅林、環繞老鳳凰木的樹屋平台、上行的木棧道，以及能眺望梅山市區與群峰的山頂瞭望台。
+      戰後公園由地方接手整建，陸續增設步道、涼亭與觀景設施；歷經風災與九二一地震後的修復，園區逐步形成現在的樣貌：約三千株梅樹的梅林、環繞老鳳凰木的樹屋平台、上行的木棧道，以及能眺望梅山市區與群峰的山頂瞭望台。園區面積約六公頃，依山勢分層配置，這也是它處處有階梯與斜坡的原因。
     </p>
     <p class="mt-3">
-      2014年，「梅山現代文學步道」啟用，把嘉義在地作家的詩文刻進山坡，讓這座公園在賞花之外多了一層文學身世——這也是它與其他賞梅景點最不一樣的地方。詳見<a href="/literary-trail/" class="text-pine underline">現代文學步道</a>。
+      2014 年，「梅山現代文學步道」啟用，把嘉義在地作家的詩文刻進山坡，讓這座公園在賞花之外多了一層文學身世——這也是它與其他賞梅景點最不一樣的地方。詳見<a href="/literary-trail/" class="text-pine underline">現代文學步道</a>。
     </p>
+    <p class="mt-3">
+      園區內另設有紀念地方公共工程殉難者的碑石與涼亭等設施，記錄了這座公園與地方發展之間的關係；這些碑石多位於步道沿線，走讀時不妨停下腳步閱讀。
+    </p>
+
     <h2 class="mt-8 text-2xl font-bold text-pine">大事記</h2>
     <ul class="mt-3 space-y-2">
-      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">日治時期</span><span>闢建公園、廣植梅樹，成為賞梅名所</span></li>
-      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">戰後</span><span>整建為公園，增設步道與涼亭</span></li>
-      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">1999後</span><span>震災後整修，更新觀景與休憩設施</span></li>
-      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">2014</span><span>現代文學步道啟用</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">清代</span><span>「梅坑月霽」名列諸羅八景，確立此地的植梅與賞景傳統</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">日治時期</span><span>於市街東側山坡闢建公園，成為地方賞梅名所</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">1934</span><span>小梅庄庄長江德樹移植約三千株梅花，形成今日梅林規模</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">1946</span><span>「小梅庄」改稱「梅山鄉」，「梅山」之名沿用至今</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">戰後</span><span>地方接手整建，增設步道、涼亭與觀景設施</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">1999後</span><span>九二一地震後整修，更新觀景與休憩設施</span></li>
+      <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">2014</span><span>梅山現代文學步道啟用</span></li>
       <li class="flex gap-4"><span class="shrink-0 font-mono text-sm leading-7 text-mist">近年</span><span>樹屋平台、木棧道成為鳳凰花季新亮點</span></li>
     </ul>
+
+    <h2 class="mt-8 text-2xl font-bold text-pine">從歷史看今天怎麼逛</h2>
+    <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50"></span>
+        <span><strong class="font-medium">賞梅季（12 月下旬–1 月）</strong>：走的是 1934 年以來累積的梅林規模，清晨的低角度光最能拍出「梅坑月霽」的層次。</span>
+      </li>
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50"></span>
+        <span><strong class="font-medium">文學步道</strong>：2014 年之後才有的新層次，建議與梅林排在同一趟行程，閱讀碑文的節奏剛好可以當作休息。</span>
+      </li>
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50"></span>
+        <span><strong class="font-medium">夏季鳳凰花季</strong>：樹屋平台周邊的老鳳凰木是近年才被大量拍攝的景點，屬於「舊公園、新玩法」的例子。</span>
+      </li>
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50"></span>
+        <span><strong class="font-medium">山坡地形</strong>：六公頃的園區依山配置，歷史上的每一次整建都在處理「如何讓人爬得上去又走得安全」，這也解釋了為什麼園區以階梯與木棧道為主。</span>
+      </li>
+    </ul>
+
     <p class="mt-6 rounded-xl bg-cream p-4 text-sm text-mist">
-      本頁為概述性歷史整理，細節以文獻與主管機關資料為準；發現錯誤歡迎<a href="/report/" class="text-pine underline">回報修正</a>。
+      本頁為概述性歷史整理，採「地方志與公開資料」為主、現場碑文與在地說法為輔；名稱由來等內容屬流傳說法，不一定有單一結論。細節以文獻與主管機關資料為準；發現錯誤歡迎<a href="/report/" class="text-pine underline">回報修正</a>，我們會標註查核日期後更新。
     </p>
   </section>
+
+  <SourcesSection class="mx-auto max-w-3xl px-4 py-12" />
 </BaseLayout>

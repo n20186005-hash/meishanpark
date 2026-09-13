@@ -2,26 +2,31 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import VerificationBadge from "../components/VerificationBadge.astro";
+import { CONTENT_META } from "../data/park";
 
 const history = [
   { season: "上一個花季", detail: "12月下旬初開、1月上旬約五成、1月中下旬盛開、2月初花期結束。盛開的兩個週末人潮最多。" },
   { season: "前一年花季", detail: "暖冬影響開花偏晚，1月中旬才過五成、1月底盛開、2月上旬落花。" },
   { season: "長期規律", detail: "多數年份12月下旬初開、1月上中旬進入高峰，整段可賞期約3–4週，受寒流與降雨影響大。" },
 ];
+
+// 標題與描述自動帶入當前年度，讓「2026 花期」等字樣不會過時
+const year = new Date().getFullYear();
 ---
 
 <BaseLayout
-  title="梅山公園梅花攻略｜花期、最新花況與拍攝方法"
-  description="梅山公園梅花什麼時候開？花期多在12月下旬至1月，約三千株梅樹沿山坡綻放。整理歷年花況紀錄、盛開判斷方法、賞梅路線與拍攝建議，花季期間花況加密更新。"
+  title={`梅山公園梅花花期與最新花況｜${year} 嘉義賞梅時間與拍攝`}
+  description={`梅山公園梅花什麼時候開？花期多在12月下旬至1月，園內約三千株梅樹沿山坡綻放，是南台灣代表性賞梅點。整理歷年花況紀錄、盛開判斷方法、賞梅路線與拍攝建議，${year} 花季期間花況加密更新。`}
   path="/plum-blossom/"
   breadcrumbName="梅花攻略"
   ogImage="/images/plum-blossom-closeup.jpg"
+  dateModified={CONTENT_META.reviewedAt}
 >
   <PageHero
     title="梅山公園梅花攻略"
     answer="梅山公園的梅花多在12月下旬初開、1月上中旬盛開，可賞期約3至4週，園內約三千株梅樹沿山坡展開，是南台灣代表性賞梅地點。花季期間本站每2–3天更新花況，盛開週末每日更新，出發前先看今日狀況。"
     image="/images/plum-blossom-closeup.jpg"
-    imageAlt="梅山公園梅林中盛開的白色梅花，五瓣白花沿枝排列"
+    imageAlt="嘉義梅山公園梅林中盛開的白色梅花，五瓣白花沿枝排列"
     verifiedType="history"
   />
 

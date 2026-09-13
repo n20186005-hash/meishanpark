@@ -1,0 +1,18 @@
+# 全站安全與傳輸標頭（由 Cloudflare Workers 靜態資產套用）
+# 目的：強制後續以 HTTPS 連線、避免 MIME 嗅探與跨站框架，並降低 http:// 版本被索引的機率。
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
+
+# 站內圖片可長期快取（檔名固定者）
+/images/*
+  Cache-Control: public, max-age=2592000, immutable
+/icons/*
+  Cache-Control: public, max-age=2592000, immutable
+
+# Service Worker 需避免長期快取，否則更新無法生效
+/sw.js
+  Cache-Control: no-cache

@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import {
+  SAFETY_RISKS,
+  SCIENCE_DISCLAIMER,
+  SCIENCE_INTRO,
+  SCIENCE_TOPICS,
+  SEASONAL_ECOLOGY,
+  VISITOR_RESPONSIBILITY,
+} from "../data/nature";
+---
+
+<BaseLayout
+  title="梅山公園自然科普與訪客責任｜地形、氣候、梅樹、生態與山區安全"
+  description="梅山公園的自然背景科普：淺山丘陵地形與地質、梅雨與颱風的氣候節奏、梅樹的生物學、鳥類昆蟲與螢火蟲觀察方法、水環境與溪流安全，以及無痕山林與訪客責任、山區風險對照表。"
+  path="/nature/"
+  ogTitle="梅山公園自然科普與訪客責任"
+>
+  <PageHero
+    title="自然科普與訪客責任"
+    answer="梅山公園位於嘉義縣梅山鄉的淺山丘陵帶，海拔不高但坡度明顯，是山與平原、人與林地、季節花季與日常使用三種交界重疊的地方。它的氣候由 5–9 月的梅雨與颱風主導，10 月至隔年 3 月相對乾爽；園區沒有大型水域，水的主角是雨水與地表逕流，周邊溪流則屬北港溪與清水溪上游。造訪時最重要的三件事是：走在既有步道、不餵食野生動物、出發前確認天氣並攜帶足夠飲水。"
+    image="/images/hero-park-overview.jpg"
+    imageAlt="梅山公園淺山丘陵與園區植栽景觀"
+    verifiedType="official"
+    verifiedDate="資料查核 2026年9月"
+  />
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">先看懂這座公園的三個交界</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed text-ink/85">{SCIENCE_INTRO}</p>
+  </section>
+
+  <!-- 主題式科普 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">主題式科普</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      以下每一項都以「一句重點 ＋ 背景說明 ＋ 現場觀察提示」撰寫，目的是讓你在現場看得懂，而不是背知識。
+    </p>
+
+    <div class="mt-6 space-y-4">
+      {
+        SCIENCE_TOPICS.map((topic, index) => (
+          <article id={topic.id} class="rounded-2xl border border-pine/15 bg-white p-6">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <span class="font-mono text-xs text-mist">{String(index + 1).padStart(2, "0")}</span>
+              <h3 class="text-xl font-bold text-pine">{topic.title}</h3>
+            </div>
+            <p class="mt-2 rounded-xl bg-cream p-3 text-sm font-medium leading-relaxed">
+              {topic.lead}
+            </p>
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-ink/85">
+              {topic.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+            {topic.observe && (
+              <p class="mt-4 border-l-4 border-pine/40 pl-3 text-sm leading-relaxed text-ink/80">
+                <span class="font-bold text-pine">現場觀察：</span>{topic.observe}
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 綜合分析表 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">季節綜合分析：氣象、水環境與野生動物</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      把天氣、水與生物放在同一條時間軸上對照，就能理解為什麼每個季節該做的事不一樣。物種出現時間受當年氣候影響，以下為常年概略區間。
+    </p>
+
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full min-w-[980px] text-left text-sm">
+        <caption class="sr-only">梅山公園四季氣象、水環境與野生動物綜合分析表</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">季節</th>
+            <th scope="col" class="px-4 py-3 font-bold">氣象重點</th>
+            <th scope="col" class="px-4 py-3 font-bold">水環境觀察</th>
+            <th scope="col" class="px-4 py-3 font-bold">野生動物動態</th>
+            <th scope="col" class="px-4 py-3 font-bold">訪客因應</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            SEASONAL_ECOLOGY.map((row) => (
+              <tr class="align-top">
+                <th scope="row" class="whitespace-nowrap px-4 py-3 text-left font-bold text-pine">
+                  {row.season}
+                  <span class="block text-xs font-normal text-mist">{row.months}</span>
+                </th>
+                <td class="px-4 py-3">{row.weather}</td>
+                <td class="px-4 py-3">{row.water}</td>
+                <td class="px-4 py-3">{row.wildlife}</td>
+                <td class="px-4 py-3 text-ink/80">{row.visitor}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 山區安全風險 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">山區風險與處置對照表</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      開放式園區沒有全程監控與救生配置，風險需要自己評估。下表列出最常見的八種狀況與第一時間該做的事。
+    </p>
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full min-w-[760px] text-left text-sm">
+        <caption class="sr-only">梅山公園山區風險與處置對照表</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">風險</th>
+            <th scope="col" class="px-4 py-3 font-bold">好發時機</th>
+            <th scope="col" class="px-4 py-3 font-bold">處置方式</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            SAFETY_RISKS.map((row) => (
+              <tr class="align-top">
+                <th scope="row" class="whitespace-nowrap px-4 py-3 text-left font-bold text-pine">
+                  {row.risk}
+                </th>
+                <td class="px-4 py-3 text-ink/80">{row.when}</td>
+                <td class="px-4 py-3">{row.how}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 訪客責任 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">訪客責任：無痕山林的公園版</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      無痕山林（Leave No Trace）的七項準則，放到公園場景一樣適用，只差在細節。以下八點是最容易做到、也最容易被忽略的部分。
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      {
+        VISITOR_RESPONSIBILITY.map((item, index) => (
+          <article class="rounded-2xl border border-pine/15 bg-white p-5">
+            <h3 class="font-bold text-pine">
+              <span class="mr-2 font-mono text-xs text-mist">{String(index + 1).padStart(2, "0")}</span>
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/85">{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 免責與回報 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="rounded-2xl border border-pine/15 bg-cream p-6 md:p-8">
+      <h2 class="text-xl font-bold text-pine">內容範圍與免責說明</h2>
+      <p class="mt-3 text-sm leading-relaxed text-ink/85">{SCIENCE_DISCLAIMER}</p>
+      <p class="mt-3 text-sm leading-relaxed text-ink/85">
+        若你在園區發現受傷的野生動物、蜂巢、倒樹、設施損壞或大規模人為破壞，請透過
+        <a href="/report/" class="text-pine underline">資訊修正頁</a>回報，我們會轉知相關管理單位並更新頁面。
+      </p>
+    </div>
+  </section>
+
+  <!-- 相關頁面 -->
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">接著看</h2>
+    <ul class="mt-4 flex flex-wrap gap-3 text-sm">
+      {
+        [
+          { href: "/weather/", label: "天氣與季節指南" },
+          { href: "/history/", label: "歷史沿革與地方故事" },
+          { href: "/literary-trail/", label: "現代文學步道" },
+          { href: "/walking-routes/", label: "步行路線與人群方案" },
+          { href: "/services/", label: "訪客服務與周邊機能" },
+          { href: "/plum-blossom/", label: "梅花花期攻略" },
+        ].map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <SourcesSection class="mx-auto max-w-6xl px-4 py-12" />
+</BaseLayout>

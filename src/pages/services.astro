@@ -1,0 +1,220 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import {
+  SERVICE_CATEGORIES,
+  SERVICE_NEUTRALITY,
+  SERVICE_SELF_CHECK,
+} from "../data/services";
+
+const quickTable = [
+  {
+    need: "廁所（WC）",
+    where: "入口廣場旁（含無障礙廁位）、梅林下層",
+    access: "園內步行 1–5 分鐘",
+    note: "山頂瞭望台與樹屋平台沒有廁所，上山前先使用",
+  },
+  {
+    need: "飲水補給",
+    where: "園區飲水點有限；梅山市區商圈、便利商店",
+    access: "步行約 10 分鐘",
+    note: "建議自備水壺，夏季每人每小時補充 400–600ml",
+  },
+  {
+    need: "停車",
+    where: "園區入口旁平面空間、市區路邊與收費停車空間",
+    access: "步行 1–10 分鐘",
+    note: "花季假日 08:00 後易滿位，可能實施交通管制",
+  },
+  {
+    need: "用餐",
+    where: "梅山市區商圈（小吃、麵食、便當、自助餐類型）",
+    access: "步行約 10 分鐘",
+    note: "園內無常設餐廳；山區店家多較早休息",
+  },
+  {
+    need: "住宿",
+    where: "梅山市區、竹崎與太平一帶、嘉義市區",
+    access: "車程 0–60 分鐘",
+    note: "梅山房量少，花季與連續假期請提前 1–2 個月",
+  },
+  {
+    need: "日用購物與伴手禮",
+    where: "市區便利商店、生鮮超市與農會超市類型店家",
+    access: "步行約 10 分鐘",
+    note: "山區沒有大型量販，日用品請在市區補齊",
+  },
+  {
+    need: "加油站",
+    where: "平地與台3線沿線",
+    access: "車程約 5–20 分鐘",
+    note: "往山區後沒有加油站，上山前請加滿",
+  },
+  {
+    need: "電動車充電",
+    where: "竹崎、嘉義市區、國道服務區周邊",
+    access: "車程約 20–60 分鐘",
+    note: "園區停車空間沒有充電設施，建議保留 20% 以上電量",
+  },
+  {
+    need: "醫療與緊急求助",
+    where: "市區衛生所與基層診所；急救責任醫院在嘉義市、大林一帶",
+    access: "車程約 40–60 分鐘",
+    note: "緊急請撥 119（救護、消防）或 110（警察）",
+  },
+];
+---
+
+<BaseLayout
+  title="梅山公園訪客服務與周邊機能｜廁所、停車、餐飲、住宿、購物、加油充電"
+  description="梅山公園的廁所位置、停車空間、飲水補給、餐飲與住宿類型、超市與伴手禮、加油站與電動車充電、醫療與緊急求助、通訊訊號等實用資訊，以機能類型中立整理，不推薦特定商家。"
+  path="/services/"
+  ogTitle="梅山公園訪客服務與周邊機能｜類型中立整理"
+>
+  <PageHero
+    title="訪客服務與周邊機能"
+    answer="梅山公園園內提供兩處公廁（入口廣場旁含無障礙廁位、梅林下層各一處），停車以入口旁平面空間與市區路邊停車為主；園區內沒有常設餐廳與商店，用餐、購物、住宿與加油補給都要回到梅山市區（步行約 10 分鐘）或竹崎、嘉義市區（車程 20–60 分鐘）。往山區之後沒有加油站，山區餐飲選擇少且較早休息，建議先把水、食物、油量或電量補足再上山。"
+    image="/images/hero-park-overview.jpg"
+    imageAlt="梅山公園入口周邊服務動線示意"
+    verifiedType="field"
+    verifiedDate="2026年9月"
+  />
+
+  <!-- 機能速查表 -->
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">機能速查表</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      先看這一張表，就能判斷哪一項要在上山前處理。實際位置、營業時間與管制措施會變動，請以現場標示與官方公告為準。
+    </p>
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full min-w-[820px] text-left text-sm">
+        <caption class="sr-only">梅山公園周邊機能速查表</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">需求</th>
+            <th scope="col" class="px-4 py-3 font-bold">機能區位（類型）</th>
+            <th scope="col" class="px-4 py-3 font-bold">距離／方式</th>
+            <th scope="col" class="px-4 py-3 font-bold">提醒</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            quickTable.map((row) => (
+              <tr class="align-top">
+                <th scope="row" class="whitespace-nowrap px-4 py-3 text-left font-bold text-pine">
+                  {row.need}
+                </th>
+                <td class="px-4 py-3">{row.where}</td>
+                <td class="whitespace-nowrap px-4 py-3">{row.access}</td>
+                <td class="px-4 py-3 text-ink/80">{row.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 分類說明 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">各項機能與使用注意事項</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      以下依需求分成 {SERVICE_CATEGORIES.length} 類，每一類都先給一句結論，再說明實際使用時容易踩到的細節。
+    </p>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        SERVICE_CATEGORIES.map((category) => (
+          <article
+            id={category.id}
+            class="rounded-2xl border border-pine/15 bg-white p-5"
+          >
+            <h3 class="text-lg font-bold text-pine">{category.title}</h3>
+            <p class="mt-2 rounded-xl bg-cream p-3 text-sm leading-relaxed">{category.short}</p>
+            <dl class="mt-3 space-y-3 text-sm leading-relaxed">
+              {category.items.map((item) => (
+                <div>
+                  <dt class="font-medium text-pine">{item.label}</dt>
+                  <dd class="mt-0.5 text-ink/85">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+            {category.caution && (
+              <p class="mt-3 border-l-4 border-phoenix/50 bg-phoenix/5 p-3 text-sm leading-relaxed">
+                {category.caution}
+              </p>
+            )}
+            {category.related && (
+              <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+                {category.related.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="inline-block rounded-full border border-pine/30 px-3 py-1 text-pine hover:bg-pine/5"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 出發前自我檢查 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <div class="rounded-2xl border border-pine/15 bg-white p-6 md:p-8">
+      <h2 class="text-2xl font-bold text-pine">出發前的機能自我檢查</h2>
+      <ul class="mt-4 grid gap-3 text-sm leading-relaxed md:grid-cols-2">
+        {
+          SERVICE_SELF_CHECK.map((item, index) => (
+            <li class="flex gap-3 rounded-xl bg-cream p-3">
+              <span class="font-mono text-xs leading-6 text-mist">{String(index + 1).padStart(2, "0")}</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 中立聲明 -->
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <div class="rounded-2xl border border-pine/15 bg-cream p-6">
+      <h2 class="text-xl font-bold text-pine">{SERVICE_NEUTRALITY.title}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink/85">{SERVICE_NEUTRALITY.body}</p>
+    </div>
+  </section>
+
+  <!-- 相關頁面 -->
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">接著看</h2>
+    <ul class="mt-4 flex flex-wrap gap-3 text-sm">
+      {
+        [
+          { href: "/parking/", label: "停車攻略" },
+          { href: "/transportation/", label: "交通方式與接駁" },
+          { href: "/facilities/", label: "園區設施資訊" },
+          { href: "/accessibility/", label: "無障礙指南" },
+          { href: "/map/", label: "園區地圖" },
+          { href: "/weather/", label: "天氣與季節指南" },
+        ].map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <SourcesSection class="mx-auto max-w-6xl px-4 py-12" />
+</BaseLayout>

@@ -1,17 +1,42 @@
 ---
 import "../styles/global.css";
-import { SITE, PARK, NAV } from "../data/park";
+import { AUTHORITY_LINKS, CONTENT_META, NAV, PARK, RATING, SITE } from "../data/park";
+import { ENTITY } from "../data/seo";
 
 interface Props {
   title: string;
   description: string;
   path: string; // 以 / 開頭並以 / 結尾，例如 /parking/
   ogImage?: string;
+  /** OG 標題（未提供時沿用 title） */
+  ogTitle?: string;
   breadcrumbName?: string;
+  /**
+   * 內容最後更新日（ISO 8601）。只給「時效性頁面」（花況、今日狀況等）顯式帶入；
+   * 帶入後會額外產生 Article 節點，強化季節性查詢的新鮮度判定。
+   */
+  dateModified?: string;
 }
 
-const { title, description, path, ogImage = "/images/hero-park-overview.jpg", breadcrumbName } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  ogImage = "/images/hero-park-overview.jpg",
+  ogTitle = title,
+  breadcrumbName,
+  dateModified: dateModifiedProp,
+} = Astro.props;
 const canonical = `${SITE.domain}${path}`;
+const ogImageUrl = `${SITE.domain}${ogImage}`;
+
+// 實體圖片節點：Google 對 TouristAttraction 依賴圖片，這裡列出站內代表圖
+const entityImages = [
+  `${SITE.domain}/images/hero-park-overview.jpg`,
+  `${SITE.domain}/images/plum-blossom-closeup.jpg`,
+  `${SITE.domain}/images/phoenix-flower.jpg`,
+  `${SITE.domain}/images/lookout-plum-season.jpg`,
+];
 
 const graph: Record<string, unknown>[] = [
   {
@@ -19,6 +44,9 @@ const graph: Record<string, unknown>[] = [
     "@id": `${SITE.domain}/#website`,
     url: `${SITE.domain}/`,
     name: SITE.name,
+    alternateName: [SITE.shortName, SITE.englishName],
+    description: SITE.tagline,
+    publisher: { "@id": `${SITE.domain}/#attraction` },
     inLanguage: "zh-Hant-TW",
   },
   {
@@ -29,27 +57,55 @@ const graph: Record<string, unknown>[] = [
     description,
     isPartOf: { "@id": `${SITE.domain}/#website` },
     mainEntity: { "@id": `${SITE.domain}/#attraction` },
+    primaryImageOfPage: { "@id": `${canonical}#primaryimage` },
+    dateModified: dateModifiedProp ?? CONTENT_META.reviewedAt,
     inLanguage: "zh-Hant-TW",
   },
   {
-    "@type": "TouristAttraction",
+    "@type": "ImageObject",
+    "@id": `${canonical}#primaryimage`,
+    url: ogImageUrl,
+    contentUrl: ogImageUrl,
+    caption: ENTITY.heroAlt,
+  },
+  {
+    // 單景點實體節點：@id 讓搜尋引擎在知識圖譜中精確錨定 meishanpark.com ↔ 梅山公園
+    // 同時標註 TouristAttraction 與 Park，對應 Google 對「公園」型實體的辨識
+    "@type": ["TouristAttraction", "Park"],
     "@id": `${SITE.domain}/#attraction`,
-    name: PARK.name,
-    alternateName: "嘉義梅山公園",
-    description:
-      "位於嘉義縣梅山鄉的山坡公園，以約三千株梅樹、現代文學步道、木棧道、樹屋平台與觀景空間聞名，梅花季與鳳凰花季為主要賞花期。",
-    publicAccess: true,
+    name: PARK.fullName,
+    alternateName: [PARK.name, PARK.englishName, `${PARK.addressLocality} ${PARK.name}`],
+    description: `${ENTITY.schemaDescriptionZh} ${ENTITY.schemaDescriptionEn}`,
+    url: `${SITE.domain}/`,
+    image: entityImages,
     isAccessibleForFree: true,
+    publicAccess: true,
+    hasMap: PARK.googleMapsShare,
+    sameAs: [PARK.googleMapsShare, ...AUTHORITY_LINKS.map((link) => link.url)],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "梅山鄉",
-      addressRegion: "嘉義縣",
-      addressCountry: "TW",
+      streetAddress: PARK.addressStreet,
+      addressLocality: PARK.addressLocality,
+      addressRegion: PARK.addressRegion,
+      postalCode: PARK.postalCode,
+      addressCountry: PARK.countryCode,
     },
     geo: {
       "@type": "GeoCoordinates",
       latitude: PARK.latitude,
       longitude: PARK.longitude,
+    },
+    // 評分資料來自 Google 地圖使用者評論，頁面上同步可見並標示來源
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: RATING.value,
+      bestRating: RATING.scaleMax,
+      worstRating: 1,
+      reviewCount: RATING.reviewCount,
+    },
+    isLocatedInPlace: {
+      "@type": "Place",
+      name: `${PARK.addressLocality}・${PARK.addressRegion}・${PARK.country}`,
     },
   },
 ];
@@ -62,6 +118,30 @@ if (breadcrumbName) {
       { "@type": "ListItem", position: 1, name: "首頁", item: `${SITE.domain}/` },
       { "@type": "ListItem", position: 2, name: breadcrumbName, item: canonical },
     ],
+  });
+}
+
+if (dateModifiedProp) {
+  // 時效性頁面（花況、今日狀況等）額外掛 Article 節點：
+  // 這類「會變動的資訊」Google 會參考 dateModified 判斷內容是否仍有效，
+  // 有助於季節性查詢（梅山公園花況／梅花什麼時候開）的新鮮度判定。
+  graph.push({
+    "@type": "Article",
+    "@id": `${canonical}#article`,
+    headline: title,
+    description,
+    url: canonical,
+    dateModified: dateModifiedProp,
+    inLanguage: "zh-Hant-TW",
+    isPartOf: { "@id": `${canonical}#webpage` },
+    mainEntityOfPage: { "@id": `${canonical}#webpage` },
+    about: { "@id": `${SITE.domain}/#attraction` },
+    author: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: `${SITE.domain}/`,
+    },
+    publisher: { "@id": `${SITE.domain}/#attraction` },
   });
 }
 
@@ -86,15 +166,39 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+
+    <!-- 圖示與 PWA -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#315843" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content={SITE.shortName} />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Open Graph／Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${SITE.domain}${ogImage}`} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={`${title}｜${PARK.fullName}`} />
     <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={`${title}｜${PARK.fullName}`} />
+
+    <!-- 地理實體訊號 -->
+    <meta name="geo.region" content="TW-CHA" />
+    <meta name="geo.placename" content={`${PARK.addressLocality}, ${PARK.addressRegion}`} />
+    <meta name="geo.position" content={`${PARK.latitude};${PARK.longitude}`} />
+    <meta name="ICBM" content={`${PARK.latitude}, ${PARK.longitude}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -201,5 +305,16 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         停車
       </a>
     </nav>
+
+    <!-- PWA：註冊 Service Worker（僅在安全來源下註冊，避免本機開發被快取干擾） -->
+    <script is:inline>
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {
+            /* 註冊失敗不影響瀏覽體驗 */
+          });
+        });
+      }
+    </script>
   </body>
 </html>

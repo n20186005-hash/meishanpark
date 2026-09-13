@@ -1,0 +1,118 @@
+---
+import { AUTHORITY_LINKS, PARK, RATING } from "../data/park";
+import { CLIMATE_META } from "../data/season";
+
+interface Props {
+  /** 章節標題 */
+  title?: string;
+  /** 是否同時顯示本站最近查核紀錄（預設不顯示，首頁與今日狀況已有獨立區塊） */
+  showLog?: boolean;
+  class?: string;
+}
+
+const { title = "資料來源與授權", showLog = false, class: className = "" } = Astro.props;
+---
+
+<section
+  class:list={["rounded-2xl border border-pine/15 bg-white p-6 md:p-8", className]}
+  aria-labelledby="sources-heading"
+>
+  <h2 id="sources-heading" class="text-2xl font-bold text-pine">{title}</h2>
+  <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink/80">
+    本站為非官方旅遊資訊網站，內容由「官方公開資料 + 使用者公開評分 + 本站實地查核」組成。每一項資料都標示來源與擷取日期，方便你自行複核。
+  </p>
+
+  <dl class="mt-5 grid gap-4 text-sm md:grid-cols-2">
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">評分與評論數</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        <a href={RATING.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-pine underline underline-offset-2">
+          {RATING.sourceName}使用者評分 {RATING.value.toFixed(1)}／{RATING.scaleMax}（{RATING.reviewCountText} 則）
+        </a>
+        <br />
+        <span class="text-xs text-mist">資料擷取於 {RATING.capturedAtText}，數字會隨時間變動。</span>
+      </dd>
+    </div>
+
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">地址與座標</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        {PARK.addressFull}
+        <br />
+        <span class="text-xs text-mist">
+          座標 {PARK.latitude}, {PARK.longitude}・Plus Code {PARK.plusCode}・
+          <a href={PARK.googleMapsShare} target="_blank" rel="noopener noreferrer nofollow" class="text-pine underline underline-offset-2">Google 地圖地點頁</a>
+        </span>
+      </dd>
+    </div>
+
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">官方與主管機關</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        <ul class="space-y-1.5">
+          {
+            AUTHORITY_LINKS.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-pine underline underline-offset-2">
+                  {link.label}
+                </a>
+                <span class="text-xs text-mist">（{link.note}）</span>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">氣象與氣候資料</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        即時天氣與未來 7 日預報為園區座標的區域推估值，由
+        <a
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="text-pine underline underline-offset-2">Open-Meteo</a
+        >
+        氣象資料服務提供（CC BY 4.0），於伺服器端取得後以邊緣快取提供，約每 10 分鐘更新。
+        <br />
+        <span class="text-xs text-mist">
+          30 年氣候常態值引用 {CLIMATE_META.sourceName}
+          {CLIMATE_META.station}（{CLIMATE_META.period}）統計；平地測站與淺山園區仍有體感差異。
+        </span>
+      </dd>
+    </div>
+
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">照片授權</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        部分照片取自 Wikimedia Commons，依 CC BY 3.0／CC BY-SA 3.0／CC BY-SA 4.0 授權使用並註明拍攝時間；園區導覽圖與其餘說明圖為本站繪製。
+        <br />
+        <a href="/about/" class="text-xs text-pine underline underline-offset-2">完整授權與查核方法見「關於本站」</a>
+      </dd>
+    </div>
+
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">花況、停車與設施狀態</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        由本站人員實地走訪查核，並以主管機關公告為輔；每條動態資訊都標示查核日期與可信度。
+        <br />
+        <a href="/today/" class="text-xs text-pine underline underline-offset-2">查看今日狀況與查核日誌</a>
+        {showLog && <span class="text-xs text-mist">・本頁下方另有查核紀錄</span>}
+      </dd>
+    </div>
+
+    <div class="rounded-xl bg-cream p-4">
+      <dt class="font-bold text-pine">資訊修正</dt>
+      <dd class="mt-1.5 leading-relaxed">
+        發現內容與現場不符，歡迎寄信到
+        <a href="mailto:hello@meishanpark.com" class="text-pine underline underline-offset-2">hello@meishanpark.com</a>
+        ，或使用<a href="/report/" class="text-pine underline underline-offset-2">資訊修正頁</a>回報；查核後會更新頁面並記入日誌。
+      </dd>
+    </div>
+  </dl>
+
+  <p class="mt-5 border-t border-pine/10 pt-4 text-xs leading-relaxed text-mist">
+    本網站為非官方旅遊資訊網站，與嘉義縣政府、梅山鄉公所及公園管理單位無隸屬關係，亦不代表 Google 或任何評論平台。評分、評論數與官方連結均指向其原始出處，本站不修改、不代填。
+  </p>
+</section>

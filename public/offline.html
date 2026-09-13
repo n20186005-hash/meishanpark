@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#315843" />
+    <title>目前離線｜梅山公園指南</title>
+    <style>
+      :root {
+        --pine: #315843;
+        --pine-dark: #24412f;
+        --cream: #f7f3ea;
+        --ink: #2e302c;
+        --mist: #667e86;
+        --phoenix: #d95f35;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.7;
+      }
+      main {
+        width: 100%;
+        max-width: 560px;
+        background: #fff;
+        border: 1px solid rgba(49, 88, 67, 0.15);
+        border-radius: 16px;
+        padding: 28px 24px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        background: rgba(49, 88, 67, 0.08);
+        color: var(--pine);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 14px;
+      }
+      h1 { margin: 16px 0 8px; font-size: 24px; color: var(--pine); }
+      p { margin: 8px 0; font-size: 15px; }
+      .hint { color: var(--mist); font-size: 13px; }
+      ul { padding-left: 20px; margin: 12px 0; font-size: 15px; }
+      li { margin: 4px 0; }
+      a { color: var(--pine); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      button,
+      .actions a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      button {
+        border: 0;
+        background: var(--pine);
+        color: var(--cream);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      button:hover { background: var(--pine-dark); }
+      .actions a { border: 1px solid rgba(49, 88, 67, 0.4); color: var(--pine); }
+      footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(49, 88, 67, 0.12); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">離線模式</span>
+      <h1>目前沒有網路連線</h1>
+      <p>
+        梅山公園山區部分路段收訊較弱，可能出現暫時斷線。你已經瀏覽過的頁面仍可離線閱讀。
+      </p>
+      <ul>
+        <li><a href="/">回首頁</a>：花況、停車、路線總整理</li>
+        <li><a href="/today/">今日狀況</a>：天氣與花況摘要</li>
+        <li><a href="/map/">園區地圖</a>：入口、廁所與拍照位置</li>
+        <li><a href="/parking/">停車攻略</a>：停車位置與滿位備案</li>
+      </ul>
+      <div class="actions">
+        <button type="button" onclick="location.reload()">重新載入</button>
+        <a href="/faq/">常見問題</a>
+      </div>
+      <footer>
+        <p class="hint">
+          連線恢復後重新整理即可取得最新花況與查核日期。若為緊急狀況，請撥打 119 或 110。
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

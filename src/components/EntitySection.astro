@@ -1,0 +1,119 @@
+---
+import { AUTHORITY_LINKS, NEARBY_ATTRACTIONS, PARK, RATING } from "../data/park";
+import { ENTITY } from "../data/seo";
+import GoogleMap from "./GoogleMap.astro";
+import RatingPanel from "./RatingPanel.astro";
+
+// 核心周邊地標（與梅山公園同一條動線），語意集群用
+const coreLandmarks = NEARBY_ATTRACTIONS.slice(0, 3);
+const extendedLandmarks = NEARBY_ATTRACTIONS.slice(3);
+---
+
+<!-- 實體區塊：About / Location / Landmarks / History（單景點 SEO 實體綁定） -->
+<section id="about" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12">
+  <h2 class="text-2xl font-bold text-pine">{ENTITY.h2About}</h2>
+  <p class="mt-3 max-w-3xl leading-relaxed">{ENTITY.firstParagraph}</p>
+  <p class="mt-3 max-w-3xl leading-relaxed text-ink/80" lang="en" dir="ltr">
+    {ENTITY.firstParagraphEn}
+  </p>
+
+  <div class="mt-5 grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-pine/15 bg-white p-5">
+      <p class="text-xs font-medium text-mist">地理歸屬層級（Entity Hierarchy）</p>
+      <p class="mt-2 font-medium leading-relaxed">{ENTITY.breadcrumbChain}</p>
+      <p class="mt-1.5 text-sm leading-relaxed text-mist" lang="en">{ENTITY.breadcrumbChainEn}</p>
+      <p class="mt-3 text-xs leading-relaxed text-mist">
+        同名的「梅山遊客中心」屬於玉山國家公園（高雄市桃源區），與本站介紹的{PARK.name}並非同一地點，導航時請認明「{PARK.fullName}」。
+      </p>
+    </div>
+    <dl class="rounded-2xl border border-pine/15 bg-white p-5 text-sm">
+      <div class="flex justify-between gap-4 border-b border-pine/10 pb-2">
+        <dt class="shrink-0 text-mist">官方全稱</dt><dd class="text-right font-medium">{PARK.fullName}</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-pine/10 py-2">
+        <dt class="shrink-0 text-mist">英文名稱</dt><dd class="text-right font-medium" lang="en">{PARK.englishName}</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-pine/10 py-2">
+        <dt class="shrink-0 text-mist">所在國家／區域</dt><dd class="text-right font-medium">{PARK.country}・{PARK.addressRegion}{PARK.addressLocality}</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-pine/10 py-2">
+        <dt class="shrink-0 text-mist">地址（含郵遞區號）</dt><dd class="text-right font-medium">{PARK.addressFull}</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-pine/10 py-2">
+        <dt class="shrink-0 text-mist">座標</dt><dd class="text-right font-medium">{PARK.latitude}, {PARK.longitude}</dd>
+      </div>
+      <div class="flex justify-between gap-4 pt-2">
+        <dt class="shrink-0 text-mist">Google Plus Code</dt><dd class="text-right font-medium">{PARK.plusCode}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <RatingPanel class="mt-4" />
+</section>
+
+<!-- Location：地圖嵌入與導航 -->
+<section id="location" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12">
+  <h2 class="text-2xl font-bold text-pine">{ENTITY.h2Location}</h2>
+  <p class="mt-3 max-w-3xl leading-relaxed">
+    開車導航請直接輸入「{PARK.name}」或座標 {PARK.latitude}, {PARK.longitude}。公園位於台3線旁、{PARK.addressLocality}市區東側山坡，
+    主入口旁設有停車空間，從停車場走到入口約1至3分鐘；花季假日建議上午8點前抵達。
+  </p>
+
+  <div class="mt-5"><GoogleMap mode="lazy" /></div>
+  <p class="mt-2 text-xs text-mist">
+    地圖嵌入來源：{RATING.sourceName}（{PARK.addressFull}）。手機用戶若在園區內收訊不佳，可先開啟後再上山。
+  </p>
+
+  <div class="mt-4 flex flex-wrap gap-2.5">
+    <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">Google Maps 導航</a>
+    <a href={PARK.appleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">Apple 地圖導航</a>
+    <a href={PARK.googleMapsShare} target="_blank" rel="noopener noreferrer nofollow" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">查看 Google 地圖評價</a>
+    <a href="/transportation/" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">自駕與公車交通方式</a>
+  </div>
+</section>
+
+<!-- Landmarks：周邊語意集群 -->
+<section id="landmarks" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12">
+  <h2 class="text-2xl font-bold text-pine">{ENTITY.h2Landmarks}</h2>
+  <p class="mt-3 max-w-3xl leading-relaxed">{ENTITY.nearbyStatement}</p>
+
+  <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      [...coreLandmarks, ...extendedLandmarks].map((item) => (
+        <li class="rounded-2xl border border-pine/15 bg-white p-4">
+          <p class="font-bold text-pine">{item.name}</p>
+          {item.nameEn && <p class="text-xs text-mist" lang="en">{item.nameEn}</p>}
+          <p class="mt-1.5 text-xs text-mist">{item.drive}</p>
+          <p class="mt-2 text-sm leading-relaxed">{item.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-4">
+    <a
+      href={AUTHORITY_LINKS[0].url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-sm font-medium text-pine underline underline-offset-2 hover:text-pine-dark"
+    >
+      {ENTITY.govtLinkLabel}
+    </a>
+    <span class="ml-2 text-xs text-mist">{ENTITY.authorityStatement}</span>
+  </p>
+</section>
+
+<!-- History：歷史與意義 -->
+<section id="significance" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12">
+  <h2 class="text-2xl font-bold text-pine">{ENTITY.h2History}</h2>
+  <p class="mt-3 max-w-3xl leading-relaxed">
+    {PARK.fullName}闢建於日治時期，以滿山梅樹聞名，是南台灣代表性賞梅地點；戰後多次整建，形成今日約三千株梅樹的梅林、
+    環繞老鳳凰木的樹屋平台、上行的木棧道與山頂瞭望台。2014年再添「梅山現代文學步道」，把嘉義在地作家的詩文刻進山坡，
+    讓這座公園在賞花之外多了一層文學身世。
+  </p>
+  <div class="mt-4 flex flex-wrap gap-2.5">
+    <a href="/history/" class="min-h-[44px] rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-cream hover:bg-pine-dark">完整歷史</a>
+    <a href="/literary-trail/" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">現代文學步道</a>
+    <a href="/plum-blossom/" class="min-h-[44px] rounded-full border border-pine/40 px-5 py-2.5 text-sm font-medium text-pine hover:bg-pine/5">梅花攻略</a>
+  </div>
+</section>

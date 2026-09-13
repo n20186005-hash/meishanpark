@@ -1,0 +1,323 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import WeatherPanel from "../components/WeatherPanel.astro";
+import SourcesSection from "../components/SourcesSection.astro";
+import {
+  CLIMATE_META,
+  CLIMATE_NORMALS,
+  CLIMATE_SUMMARY,
+  GEAR_CHECKLIST,
+  MONTH_GUIDE,
+  RAIN_PLAYBOOK,
+  SEASON_STRATEGY,
+  WEATHER_WATCH,
+} from "../data/season";
+---
+
+<BaseLayout
+  title="梅山公園天氣與季節指南｜即時天氣、7 日預報與四季遊覽策略"
+  description="梅山公園即時天氣、未來 7 日預報與帶傘建議，並整理嘉義地區 30 年氣候常態、四季遊覽策略表、12 個月賞花與裝備對照，以及颱風與梅雨期間的雨天備案。"
+  path="/weather/"
+  ogTitle="梅山公園天氣與季節指南｜即時天氣與四季攻略"
+>
+  <PageHero
+    title="梅山公園天氣與季節指南"
+    answer="梅山公園位於嘉義縣梅山鄉的淺山山坡，一年分成兩段明顯不同的節奏：5–9 月是雨季（月雨量 200–420mm，午後雷陣雨與颱風為主），10 月至隔年 3 月相對乾爽。氣溫方面，平地嘉義測站月均溫從 1 月的 17.1°C 到 7 月的 28.3°C，山區再低 1–3°C。最舒適的造訪期是 10–11 月與 1 月花季前的晴朗日；夏季請走清晨或傍晚，並把雨具與薄外套當成標準配備。"
+    image="/images/hero-park-overview.jpg"
+    imageAlt="梅山公園天氣示意：淺山山坡與遠方群峰"
+    verifiedType="official"
+    verifiedDate="氣候常態 1991–2020"
+  />
+
+  <!-- 即時天氣（伺服器端渲染的 Server Island） -->
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    <WeatherPanel server:defer>
+      <Fragment slot="fallback">
+        <section class="rounded-2xl border border-pine/15 bg-white p-5 md:p-6">
+          <h2 class="text-xl font-bold text-pine md:text-2xl">梅山公園即時天氣</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink/80">正在取得最新觀測與預報資料…</p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {["現在溫度", "降雨機率", "體感與濕度", "未來 7 天"].map((label) => (
+              <div class="h-24 animate-pulse rounded-xl border border-pine/10 bg-cream p-4">
+                <p class="text-xs text-mist">{label}</p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 rounded-xl border border-pine/15 bg-cream p-4 text-sm leading-relaxed">
+            等待資料的同時，先看下面的季節判斷原則：<strong class="font-medium">山區午後對流發展快，上午出發最保險；雨具與薄外套請固定放進背包。</strong>
+          </p>
+        </section>
+      </Fragment>
+    </WeatherPanel>
+  </div>
+
+  <!-- 天氣判斷原則 -->
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">出發前先看這幾件事</h2>
+    <ul class="mt-4 grid gap-3 md:grid-cols-2">
+      {
+        WEATHER_WATCH.map((item) => (
+          <li class="rounded-2xl border border-pine/15 bg-white p-4 text-sm leading-relaxed">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 季度遊覽策略表 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">季度遊覽策略表</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      下表把一年拆成四段，列出氣候特徵、花況與生態、人潮、最佳時段、裝備與主要風險。數值為嘉義地區的區域參考值，山區實際體感會比平地更涼、更濕、更容易起霧。
+    </p>
+
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full min-w-[880px] text-left text-sm">
+        <caption class="sr-only">梅山公園四季遊覽策略比較表</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">季節</th>
+            <th scope="col" class="px-4 py-3 font-bold">月均溫</th>
+            <th scope="col" class="px-4 py-3 font-bold">月雨量</th>
+            <th scope="col" class="px-4 py-3 font-bold">花況與生態</th>
+            <th scope="col" class="px-4 py-3 font-bold">人潮</th>
+            <th scope="col" class="px-4 py-3 font-bold">最佳時段</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            SEASON_STRATEGY.map((season) => (
+              <tr class="align-top">
+                <th scope="row" class="whitespace-nowrap px-4 py-3 text-left font-bold text-pine">
+                  {season.name}
+                  <span class="block text-xs font-normal text-mist">{season.months}</span>
+                </th>
+                <td class="px-4 py-3">{season.tempRange}</td>
+                <td class="px-4 py-3">{season.rainRange}</td>
+                <td class="px-4 py-3">{season.bloom}</td>
+                <td class="px-4 py-3">{season.crowdShort}</td>
+                <td class="px-4 py-3">{season.bestTime}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        SEASON_STRATEGY.map((season) => (
+          <article class="rounded-2xl border border-pine/15 bg-white p-5">
+            <h3 class="text-lg font-bold text-pine">
+              {season.name}
+              <span class="ml-2 text-sm font-normal text-mist">{season.months}</span>
+            </h3>
+            <dl class="mt-3 space-y-2 text-sm leading-relaxed">
+              <div>
+                <dt class="inline font-medium text-mist">氣候　</dt>
+                <dd class="inline">{season.climate}</dd>
+              </div>
+              <div>
+                <dt class="inline font-medium text-mist">花況　</dt>
+                <dd class="inline">{season.bloom}</dd>
+              </div>
+              <div>
+                <dt class="inline font-medium text-mist">人潮　</dt>
+                <dd class="inline">{season.crowd}</dd>
+              </div>
+              <div>
+                <dt class="inline font-medium text-mist">裝備　</dt>
+                <dd class="inline">{season.gear}</dd>
+              </div>
+              <div>
+                <dt class="inline font-medium text-mist">風險　</dt>
+                <dd class="inline">{season.risks}</dd>
+              </div>
+            </dl>
+            <p class="mt-3 rounded-xl bg-cream p-3 text-sm leading-relaxed">
+              <span class="font-bold text-pine">建議：</span>{season.verdict}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 12 個月對照 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">12 個月快速對照表</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      花況與生態為常年觀察的概略區間，實際時間會依當年氣溫與雨水前後移動，追花前請先看即時花況頁。
+    </p>
+    <div class="mt-5 overflow-hidden rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">梅山公園 12 個月賞花重點與建議</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">月份</th>
+            <th scope="col" class="px-4 py-3 font-bold">重點</th>
+            <th scope="col" class="px-4 py-3 font-bold">建議</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            MONTH_GUIDE.map((month) => (
+              <tr>
+                <th scope="row" class="whitespace-nowrap px-4 py-3 text-left font-bold text-pine">
+                  {month.label}
+                </th>
+                <td class="px-4 py-3">{month.highlight}</td>
+                <td class="px-4 py-3 text-ink/80">{month.advice}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 30 年氣候常態 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">30 年氣候常態值</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      {CLIMATE_META.stationNote}
+    </p>
+
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          { label: "年平均氣溫", value: `${CLIMATE_SUMMARY.meanTemp}°C` },
+          { label: "年平均雨量", value: `${CLIMATE_SUMMARY.rainfall} mm` },
+          { label: "年平均降雨日數", value: `${CLIMATE_SUMMARY.rainDays} 天` },
+          { label: "年平均日照時數", value: `${CLIMATE_SUMMARY.sunshine} 小時` },
+        ].map((item) => (
+          <div class="rounded-2xl border border-pine/15 bg-white p-4">
+            <p class="text-xs text-mist">{item.label}</p>
+            <p class="mt-1 text-2xl font-bold text-pine">{item.value}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-pine/15 bg-white">
+      <table class="w-full min-w-[620px] text-left text-sm">
+        <caption class="sr-only">嘉義氣象站 1991–2020 年逐月氣候常態值</caption>
+        <thead class="bg-cream text-xs uppercase text-mist">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-bold">月份</th>
+            <th scope="col" class="px-4 py-3 font-bold">月均溫</th>
+            <th scope="col" class="px-4 py-3 font-bold">月雨量</th>
+            <th scope="col" class="px-4 py-3 font-bold">降雨日數</th>
+            <th scope="col" class="px-4 py-3 font-bold">日照時數</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-pine/10">
+          {
+            CLIMATE_NORMALS.map((row) => (
+              <tr>
+                <th scope="row" class="whitespace-nowrap px-4 py-2.5 text-left font-medium">
+                  {row.label}
+                </th>
+                <td class="px-4 py-2.5">{row.meanTemp.toFixed(1)}°C</td>
+                <td class="px-4 py-2.5">{row.rainfall} mm</td>
+                <td class="px-4 py-2.5">{row.rainDays} 天</td>
+                <td class="px-4 py-2.5">{row.sunshine} 小時</td>
+              </tr>
+            ))
+          }
+        </tbody>
+        <tfoot class="bg-cream text-sm font-medium">
+          <tr>
+            <th scope="row" class="px-4 py-3 text-left">全年</th>
+            <td class="px-4 py-3">{CLIMATE_SUMMARY.meanTemp}°C</td>
+            <td class="px-4 py-3">{CLIMATE_SUMMARY.rainfall} mm</td>
+            <td class="px-4 py-3">{CLIMATE_SUMMARY.rainDays} 天</td>
+            <td class="px-4 py-3">{CLIMATE_SUMMARY.sunshine} 小時</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="mt-3 text-xs leading-relaxed text-mist">
+      雨季定義為月雨量 ≥200mm，約落在 {CLIMATE_SUMMARY.wetSeason}；相對乾季為
+      {CLIMATE_SUMMARY.drySeason}。資料為區域長期統計，不代表任何單一年度的實際天氣。
+    </p>
+  </section>
+
+  <!-- 裝備清單 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">裝備清單</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      園區為山坡地形、階梯與木棧道比例高，鞋子的選擇比衣服更關鍵。
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {
+        GEAR_CHECKLIST.map((group) => (
+          <div class="rounded-2xl border border-pine/15 bg-white p-5">
+            <h3 class="font-bold text-pine">{group.title}</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+              {group.items.map((item) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 雨天備案 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">雨天與惡劣天氣的備案</h2>
+    <div class="mt-5 space-y-4">
+      {
+        RAIN_PLAYBOOK.map((plan) => (
+          <article class="rounded-2xl border border-pine/15 bg-white p-5">
+            <h3 class="font-bold text-pine">{plan.situation}</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+              {plan.options.map((option) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine/50" />
+                  <span>{option}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 相關頁面 -->
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl font-bold text-pine">接著看</h2>
+    <ul class="mt-4 flex flex-wrap gap-3 text-sm">
+      {
+        [
+          { href: "/today/", label: "今日狀況與花況" },
+          { href: "/plum-blossom/", label: "梅花花期攻略" },
+          { href: "/phoenix-flower/", label: "鳳凰花攻略" },
+          { href: "/walking-routes/", label: "步行路線與人群方案" },
+          { href: "/nature/", label: "自然科普與訪客責任" },
+          { href: "/services/", label: "訪客服務與周邊機能" },
+        ].map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-block rounded-full border border-pine/40 px-4 py-2 text-pine hover:bg-pine/5"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <SourcesSection class="mx-auto max-w-6xl px-4 py-12" />
+</BaseLayout>
