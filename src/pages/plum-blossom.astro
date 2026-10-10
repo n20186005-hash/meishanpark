@@ -5,18 +5,21 @@ import VerificationBadge from "../components/VerificationBadge.astro";
 import { CONTENT_META } from "../data/park";
 
 const history = [
-  { season: "上一個花季", detail: "12月下旬初開、1月上旬約五成、1月中下旬盛開、2月初花期結束。盛開的兩個週末人潮最多。" },
-  { season: "前一年花季", detail: "暖冬影響開花偏晚，1月中旬才過五成、1月底盛開、2月上旬落花。" },
+  { season: "2025–2026 花季", detail: "12月下旬初開、1月上旬約五成、1月中下旬盛開、2月初花期結束。盛開的兩個週末人潮最多，停車與交通最為緊張。" },
+  { season: "2024–2025 花季", detail: "暖冬影響開花偏晚，1月中旬才過五成、1月底盛開、2月上旬落花，整體可賞期約 3 週。" },
   { season: "長期規律", detail: "多數年份12月下旬初開、1月上中旬進入高峰，整段可賞期約3–4週，受寒流與降雨影響大。" },
 ];
 
-// 標題與描述自動帶入當前年度，讓「2026 花期」等字樣不會過時
-const year = new Date().getFullYear();
+const now = new Date();
+const year = now.getFullYear();
+// 下一個梅花季預計「開花」的年份：花期落在 12 月下旬至次年 1 月，
+// 故 1–11 月看的是明年開的花，12 月當月則是今年底開的花。
+const upcomingBloomYear = now.getMonth() === 11 ? year : year + 1;
 ---
 
 <BaseLayout
-  title={`梅山公園梅花花期與最新花況｜${year} 嘉義賞梅時間與拍攝`}
-  description={`梅山公園梅花什麼時候開？花期多在12月下旬至1月，園內約三千株梅樹沿山坡綻放，是南台灣代表性賞梅點。整理歷年花況紀錄、盛開判斷方法、賞梅路線與拍攝建議，${year} 花季期間花況加密更新。`}
+  title={`梅山公園梅花花期與${upcomingBloomYear}花況｜嘉義賞梅時間、拍攝與路線`}
+  description={`梅山公園梅花什麼時候開？花期多在12月下旬至1月，園內約三千株梅樹沿山坡綻放，是嘉義代表性賞梅景點。整理歷年花況紀錄、${upcomingBloomYear}花季預測、盛開判斷方法、賞梅路線與拍攝建議，花季期間花況加密更新。`}
   path="/plum-blossom/"
   breadcrumbName="梅花攻略"
   ogImage="/images/plum-blossom-closeup.jpg"
@@ -34,6 +37,28 @@ const year = new Date().getFullYear();
     <p class="max-w-3xl rounded-xl bg-plum/40 p-4 text-sm leading-relaxed">
       目前為非花季，本頁為歷史紀錄模式。下一個花季預計12月下旬開始，屆時<a href="/today/" class="text-pine underline">今日狀況</a>會恢復花季更新頻率。
     </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">下一個花季：{upcomingBloomYear} 花況預測與追蹤</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      依長期開花規律，梅山公園下一個花季預計在 <strong class="font-medium">{year}年12月下旬</strong> 初開、<strong class="font-medium">{upcomingBloomYear}年1月上中旬</strong> 進入盛開，整段可賞期約 3–4 週。但每年實際日期會受氣溫影響前後移動：寒流來得早，12 月中就可能初開；暖冬則可能推遲到 1 月。
+    </p>
+    <div class="mt-5 grid gap-3 md:grid-cols-3">
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">預計時間</p>
+        <p class="mt-1.5">{year}年12月下旬初開 → {upcomingBloomYear}年1月上中旬盛開，2月初前後落花。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">影響因素</p>
+        <p class="mt-1.5">開花看氣溫：寒流早到則提前，暖冬則推遲；盛開後遇雨會加速落花，別只看日曆。</p>
+      </div>
+      <div class="rounded-2xl border border-pine/15 bg-white p-5 text-sm leading-relaxed">
+        <p class="font-bold text-pine">追蹤方式</p>
+        <p class="mt-1.5">本站會在五成開以上每 2–3 天更新<a href="/today/" class="text-pine underline">今日狀況</a>，盛開週末每日更新；出發前請以當時成數與官方公告為準。</p>
+      </div>
+    </div>
+    <p class="mt-3"><VerificationBadge type="history" /></p>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-10">
@@ -73,6 +98,16 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">嘉義賞梅景點：為什麼選梅山公園</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      梅山公園位於嘉義縣梅山鄉——地名「梅山」本身就與梅相關——園內約三千株梅樹沿山坡展開，是嘉義山線具代表性的賞梅景點之一。與平地零星梅園相比，這裡的優勢是「梅林＋山頂展望＋梅山老街順遊」可以一次排進同一天。
+    </p>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      嘉義山線（梅山、竹崎一帶）向來有種梅傳統，每年 1 月前後是區域性的賞梅旺季。若規劃嘉義賞梅一日遊，可把梅山公園與梅山老街、太平雲梯串成山線行程，或往海線接東石漁人碼頭，路線與車程見<a href="/day-trip/" class="text-pine underline">嘉義一日遊規劃</a>。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
     <h2 class="text-2xl font-bold text-pine">梅花怎麼拍？</h2>
     <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
       <li>白花容易過曝：晴天請降0.3–0.7格曝光，清晨與傍晚柔光最穩。</li>
@@ -80,5 +115,30 @@ const year = new Date().getFullYear();
       <li>雨後或清晨拍帶水珠的花瓣，是梅花最耐看的細節。</li>
       <li>完整機位與人像站位見<a href="/photo-spots/" class="text-pine underline">拍照點資料庫</a>。</li>
     </ul>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h2 class="text-2xl font-bold text-pine">規劃你的賞梅行程</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">
+      出發前把花況、停車與路線一次看好，避免到了現場才找資訊：
+    </p>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/today/" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">今日花況</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink/80">花季期間每 2–3 天更新成數，盛開週末每日更新。</p>
+      </a>
+      <a href="/parking/" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">停車攻略</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink/80">花季假日 08:00 後易滿位、可能交通管制，先看停車動線。</p>
+      </a>
+      <a href="/walking-routes/#easy" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">賞梅步行路線</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink/80">輕鬆路線 30 分鐘看完整片梅林精華，適合親子與長輩。</p>
+      </a>
+      <a href="/day-trip/" class="rounded-2xl border border-pine/15 bg-white p-5 hover:border-pine/40">
+        <p class="font-bold text-pine">嘉義一日遊</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink/80">把梅山公園、梅山老街、太平雲梯或東石漁人碼頭排成一天。</p>
+      </a>
+    </div>
   </section>
 </BaseLayout>

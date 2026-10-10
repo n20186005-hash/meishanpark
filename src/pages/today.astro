@@ -10,7 +10,7 @@ import { CONTENT_META, PARK, VERIFICATION_LOG } from "../data/park";
 
 <BaseLayout
   title="梅山公園今日狀況｜最新花況、天氣、停車與步道狀態"
-  description="嘉義梅山公園今日建議：梅花與鳳凰花最新花況、即時天氣與帶傘建議、停車與步道狀態。標示查核日期、資料來源與可信度，每週更新、花季加密更新。"
+  description="嘉義梅山公園今日建議：梅花與鳳凰花最新花況、即時天氣與帶傘建議、停車與步道狀態。標示查核日期、資料來源與可信度，定期更新、花季加密更新。"
   path="/today/"
   breadcrumbName="今日狀況"
   dateModified={CONTENT_META.reviewedAt}
@@ -68,14 +68,15 @@ import { CONTENT_META, PARK, VERIFICATION_LOG } from "../data/park";
       <div class="rounded-2xl border border-pine/15 bg-white p-5">
         <dl class="space-y-2">
           <div class="flex justify-between gap-4"><dt class="text-mist">資料來源</dt><dd><VerificationBadge type={today.sourceType as any} /></dd></div>
-          <div class="flex justify-between gap-4"><dt class="text-mist">是否現場確認</dt><dd class="font-medium">是，由本站人員步行全區確認</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-mist">是否現場確認</dt><dd class="font-medium text-right">以實地查核為主、主管機關公告為輔</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-mist">最近查核</dt><dd class="font-medium">{today.checkedAtText}</dd></div>
           <div class="flex justify-between gap-4"><dt class="text-mist">可信度</dt><dd class="font-medium">{today.confidence === "high" ? "高" : today.confidence === "medium" ? "中" : "低"}</dd></div>
           <div class="flex justify-between gap-4"><dt class="text-mist">更新頻率</dt><dd class="font-medium text-right">{today.updateNote}</dd></div>
         </dl>
       </div>
       <div class="rounded-2xl border border-pine/15 bg-white p-5 leading-relaxed">
         <p>
-          非花季期間每週更新一次；梅花季（12月下旬至1月）五成開以上每2–3天更新、盛開週末每日更新。頁面照片都標示實際拍攝日期，不會把幾天前的照片寫成「今日花況」。
+          非花季期間定期更新；梅花季（12月下旬至1月）五成開以上每2–3天更新、盛開週末每日更新。頁面照片都標示實際拍攝日期，不會把幾天前的照片寫成「今日花況」。
         </p>
         <p class="mt-3 text-mist">
           花季期間建議出發當天早上再看一次本頁，並以現場與主管機關公告為準。

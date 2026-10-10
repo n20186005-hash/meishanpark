@@ -79,7 +79,9 @@ const seasonBlock =
       ? { title: "春季新綠與錫葉藤", text: "梅樹換上新葉，園區以綠蔭散步為主，適合親子與長輩。", href: "/walking-routes/", img: "/images/main-walkway.jpg", alt: "梅山公園主步道春季景色" }
       : month >= 5 && month <= 6
         ? { title: "現在是鳳凰花季", text: "樹屋平台旁的鳳凰木橘紅盛開，是初夏最熱門的拍照點。", href: "/phoenix-flower/", img: "/images/phoenix-flower.jpg", alt: "盛開的橘紅色鳳凰花" }
-        : { title: "夏季綠蔭散步", text: "非花季的梅山公園以老樹綠蔭、文學步道與展望為主，上午與傍晚最舒服，午後留意雷陣雨。", href: "/today/", img: "/images/main-walkway.jpg", alt: "梅山公園林蔭主步道" };
+        : month >= 10
+          ? { title: "秋季綠蔭散步", text: "非花季的梅山公園以老樹綠蔭、文學步道與展望為主，10–11月秋高氣爽最舒服，午後留意零星雷陣雨。", href: "/today/", img: "/images/main-walkway.jpg", alt: "梅山公園林蔭主步道" }
+          : { title: "夏季綠蔭散步", text: "非花季的梅山公園以老樹綠蔭、文學步道與展望為主，上午與傍晚最舒服，午後留意雷陣雨。", href: "/today/", img: "/images/main-walkway.jpg", alt: "梅山公園林蔭主步道" };
 ---
 
 <BaseLayout
@@ -104,7 +106,7 @@ const seasonBlock =
       <p class="mb-2 inline-block rounded-full bg-ink/40 px-3 py-1 text-xs font-medium text-cream/90 backdrop-blur md:text-sm">
         {PARK.fullName}・{PARK.englishName}
       </p>
-      <h1 class="text-3xl font-bold text-cream drop-shadow md:text-5xl">嘉義梅山公園今天適合去嗎？</h1>
+      <h1 class="text-3xl font-bold text-cream drop-shadow md:text-5xl">梅山公園（嘉義梅山）旅遊指南</h1>
       <p class="mt-2 max-w-2xl text-cream/90 md:text-lg">花況、停車、地圖與拍照路線，一次看懂梅山公園。</p>
       <div class="mt-5 flex flex-wrap gap-2.5">
         <a href={PARK.googleMapsDir} target="_blank" rel="noopener" class="min-h-[44px] rounded-full bg-phoenix px-5 py-2.5 font-medium text-white hover:opacity-90">開始導航</a>
@@ -116,6 +118,10 @@ const seasonBlock =
   </section>
 
   <div class="mx-auto -mt-0 max-w-6xl px-4 pt-6">
+    <h2 class="text-2xl font-bold text-pine">今天適合去嗎？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink/80">
+      先看今天的整體建議、花況、天氣影響、停車與步道狀態，再決定要不要出發；下方即時天氣區塊會補上「要不要帶傘」。
+    </p>
     <StatusBar />
     <!-- 最新 Google 評分（來源與擷取日期標示於卡片內） -->
     <RatingPanel class="mt-4" compact />

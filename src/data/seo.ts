@@ -77,15 +77,15 @@ export const ENTITY_TEMPLATES = {
   schemaDescriptionEn:
     "Comprehensive visitor guide to {{ATTRACTION_FULL_NAME}} ({{ATTRACTION_EN_NAME}}) in {{CITY_EN_NAME}}, {{STATE_EN_NAME}}, {{COUNTRY_EN_NAME}}.",
 
-  /** 2. TDK 與 OG：以 Search Console 實際查詢字（梅山公園／停車場／地圖／花況）排序 */
-  title: "{{ATTRACTION_COMMON_NAME}}｜{{CURRENT_YEAR}}花況、停車場、地圖與交通攻略",
+  /** 2. TDK 與 OG：以 Search Console 實際查詢字（梅山公園／停車場／交通／梅花）排序 */
+  title: "{{ATTRACTION_SHORT_NAME}}｜嘉義梅山景點、停車場、交通與梅花花期",
   ogTitle:
     "{{ATTRACTION_COMMON_NAME}}（{{ATTRACTION_EN_NAME}}）｜{{CITY_NAME}}・{{STATE_PROVINCE}}旅遊指南",
   ogDescription:
     "Visitor guide to {{ATTRACTION_FULL_NAME}} ({{ATTRACTION_EN_NAME}}) in {{CITY_EN_NAME}}, {{STATE_EN_NAME}}, {{COUNTRY_EN_NAME}}: address, location map, nearby {{NEARBY_LANDMARK_1}}, and travel tips.",
-  /** 首頁 meta description：依「查詢意圖」排列關鍵字，並補上實體、地址與行動誘因 */
+  /** 首頁 meta description：以「查詢意圖」排列關鍵字，並補上實體、地址與行動誘因 */
   metaDescription:
-    "{{ATTRACTION_COMMON_NAME}}完整攻略：{{CURRENT_YEAR}} 梅花花期與最新花況、停車場位置與花季管制、園區導覽地圖、自駕（梅山交流道）與公車交通、拍照機位，以及嘉義山線海線一日遊路線。園址 {{STREET_ADDRESS}}（{{POSTAL_CODE}} {{STATE_PROVINCE}}{{CITY_NAME}}），免門票、全天開放。",
+    "嘉義梅山公園旅遊指南，整理梅山公園停車場、交通導航、園區地圖、梅花花期、賞花步道及附近景點，出發前掌握實用參觀資訊。",
 
   /** 3. 標題層級：About / Location / Landmarks / History */
   h2About: "About {{ATTRACTION_FULL_NAME}}（{{ATTRACTION_EN_NAME}}）",

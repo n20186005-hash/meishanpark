@@ -43,19 +43,19 @@ export const PARK = {
  */
 export const RATING = {
   value: 4.1,
-  reviewCount: 9788,
-  reviewCountText: "9,788",
+  reviewCount: 9797,
+  reviewCountText: "9,797",
   /** 分數級距說明，用於說明「4.1 / 5」 */
   scaleMax: 5,
   sourceName: "Google 地圖",
   sourceNameEn: "Google Maps",
   sourceUrl: "https://maps.app.goo.gl/BJcMeAenZgj3B96g7",
   /** 資料擷取日期 ISO 格式 */
-  capturedAt: "2026-09-13",
+  capturedAt: "2026-10-10",
   /** 資料擷取日期（中文顯示） */
-  capturedAtText: "2026年9月13日",
+  capturedAtText: "2026年10月10日",
   /** 顯示用的一句話說明 */
-  note: "評分與評論數為 Google 地圖使用者於 2026年9月13日 的公開資料，非本站評分；數字會隨時間變動。",
+  note: "評分與評論數為 Google 地圖使用者於 2026年10月10日 的公開資料，非本站評分；數字會隨時間變動。",
 } as const;
 
 /**
@@ -66,9 +66,9 @@ export const RATING = {
  */
 export const CONTENT_META = {
   /** 內容最後複查日（ISO 8601） */
-  reviewedAt: "2026-09-13",
+  reviewedAt: "2026-10-10",
   /** 同上，中文顯示用 */
-  reviewedAtText: "2026年9月13日",
+  reviewedAtText: "2026年10月10日",
 } as const;
 
 /** 權威外部連結（E-E-A-T：政府／官方觀光資訊） */
