@@ -16,3 +16,8 @@
 # Service Worker 需避免長期快取，否則更新無法生效
 /sw.js
   Cache-Control: no-cache
+
+/_analytics/
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store, no-transform
+  Referrer-Policy: no-referrer

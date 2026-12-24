@@ -16,10 +16,10 @@ import {
 ---
 
 <BaseLayout
-  title="梅山公園天氣與季節指南｜即時天氣、7 日預報與四季遊覽策略"
-  description="梅山公園即時天氣、未來 7 日預報與帶傘建議，並整理嘉義地區 30 年氣候常態、四季遊覽策略表、12 個月賞花與裝備對照，以及颱風與梅雨期間的雨天備案。"
+  title="梅山公園天氣與季節指南｜梅山鄉預報與四季遊覽策略"
+  description="梅山鄉官方天氣預報入口與帶傘建議，並整理嘉義地區 30 年氣候常態、四季遊覽策略表、12 個月賞花與裝備對照，以及颱風與梅雨期間的雨天備案。"
   path="/weather/"
-  ogTitle="梅山公園天氣與季節指南｜即時天氣與四季攻略"
+  ogTitle="梅山公園天氣與季節指南｜梅山鄉預報與四季攻略"
 >
   <PageHero
     title="梅山公園天氣與季節指南"
@@ -30,26 +30,9 @@ import {
     verifiedDate="氣候常態 1991–2020"
   />
 
-  <!-- 即時天氣（伺服器端渲染的 Server Island） -->
+  <!-- 中央氣象署梅山鄉預報 -->
   <div class="mx-auto max-w-6xl px-4 pt-8">
-    <WeatherPanel server:defer>
-      <Fragment slot="fallback">
-        <section class="rounded-2xl border border-pine/15 bg-white p-5 md:p-6">
-          <h2 class="text-xl font-bold text-pine md:text-2xl">梅山公園即時天氣</h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink/80">正在取得最新觀測與預報資料…</p>
-          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {["現在溫度", "降雨機率", "體感與濕度", "未來 7 天"].map((label) => (
-              <div class="h-24 animate-pulse rounded-xl border border-pine/10 bg-cream p-4">
-                <p class="text-xs text-mist">{label}</p>
-              </div>
-            ))}
-          </div>
-          <p class="mt-4 rounded-xl border border-pine/15 bg-cream p-4 text-sm leading-relaxed">
-            等待資料的同時，先看下面的季節判斷原則：<strong class="font-medium">山區午後對流發展快，上午出發最保險；雨具與薄外套請固定放進背包。</strong>
-          </p>
-        </section>
-      </Fragment>
-    </WeatherPanel>
+    <WeatherPanel />
   </div>
 
   <!-- 天氣判斷原則 -->

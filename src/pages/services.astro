@@ -68,9 +68,9 @@ const quickTable = [
 
 <BaseLayout
   title="梅山公園訪客服務與周邊機能｜廁所、停車、餐飲、住宿、購物、加油充電"
-  description="梅山公園的廁所位置、停車空間、飲水補給、餐飲與住宿類型、超市與伴手禮、加油站與電動車充電、醫療與緊急求助、通訊訊號等實用資訊，以機能類型中立整理，不推薦特定商家。"
+  description="梅山公園的廁所位置、停車空間、飲水補給、餐飲與住宿類型、超市與伴手禮、加油站與電動車充電、醫療與緊急求助、通訊訊號等實用資訊，並提供瑞里山區兩日遊的住宿參考。"
   path="/services/"
-  ogTitle="梅山公園訪客服務與周邊機能｜類型中立整理"
+  ogTitle="梅山公園訪客服務與周邊機能｜住宿與山區兩日遊"
 >
   <PageHero
     title="訪客服務與周邊機能"
@@ -140,6 +140,28 @@ const quickTable = [
                 </div>
               ))}
             </dl>
+            {category.id === "lodging" && (
+              <aside aria-labelledby="ruili-stay-heading" class="mt-4 rounded-xl border border-pine/25 bg-cream p-4">
+                <h4 id="ruili-stay-heading" class="font-bold text-pine">山區兩日遊住宿｜瑞泰民宿</h4>
+                <p class="mt-2 text-sm leading-relaxed">
+                  梅山公園免費入園，可直接安排自助散步。若想接著往瑞里看茶園，可把瑞泰民宿排在山區行程的第一晚，隔天再遊瑞里。
+                </p>
+                <p class="mt-2 text-sm leading-relaxed">
+                  民宿位於梅山鄉瑞里村山區，需從梅山公園另行前往。登記地址為嘉義縣梅山鄉瑞里村幼葉林69之8號（嘉義縣民宿113號）。
+                  Trip.com 繁中頁也列 69-8 號，英文頁則列 69-10 號。請在抵達前向民宿確認導航地址。
+                  <a href="https://chiayicamera.cyhg.gov.tw/hotel.aspx?p=9" class="text-pine underline">嘉義縣旅宿資料</a>
+                </p>
+                <a
+                  class="ruili-stay-link mt-4 rounded-lg px-4 py-3 text-center"
+                  href="https://www.trip.com/hotels/chiayi-county-hotel-detail-133359358/ruitai-tea-bb/?Allianceid=7974128&amp;SID=300882170&amp;trip_sub1=meishanpark&amp;trip_sub3=D22536229"
+                  rel="sponsored"
+                  aria-describedby="ruili-stay-disclosure"
+                >到 Trip.com 查看瑞泰民宿房況</a>
+                <p id="ruili-stay-disclosure" class="mt-2 text-sm leading-relaxed text-ink">
+                  此為聯盟連結。若透過連結完成符合資格的訂房，本站可能獲得佣金。
+                </p>
+              </aside>
+            )}
             {category.caution && (
               <p class="mt-3 border-l-4 border-phoenix/50 bg-phoenix/5 p-3 text-sm leading-relaxed">
                 {category.caution}
@@ -218,3 +240,33 @@ const quickTable = [
 
   <SourcesSection class="mx-auto max-w-6xl px-4 py-12" />
 </BaseLayout>
+
+<style>
+  .ruili-stay-link {
+    align-items: center;
+    background: #183d2a;
+    color: #fff;
+    display: flex;
+    font-size: 18px;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 64px;
+    width: 100%;
+  }
+
+  .ruili-stay-link:hover {
+    background: #102c1e;
+  }
+
+  .ruili-stay-link:focus-visible {
+    outline: 3px solid #183d2a;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .ruili-stay-link {
+      width: fit-content;
+      min-width: 280px;
+    }
+  }
+</style>

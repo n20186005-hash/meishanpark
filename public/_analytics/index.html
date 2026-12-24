@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>網站流量分析</title>
+  <script>
+    (() => {
+      const key = "meishanpark.ga4-consent.v1";
+      const measurementId = "G-HXM22WWPKP";
+
+      function activeFrame() {
+        try {
+          return window.parent !== window &&
+            window.frameElement?.id === "meishanpark-analytics" &&
+            localStorage.getItem(key) === "granted";
+        } catch {
+          return false;
+        }
+      }
+
+      if (!activeFrame()) return;
+
+      let sent = false;
+      window.dataLayer = [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+      tag.addEventListener("load", () => {
+        if (!activeFrame()) return;
+        window.addEventListener("message", (event) => {
+          if (event.origin !== location.origin || event.source !== window.parent ||
+              event.data !== "meishanpark:analytics-pageview" || sent || !activeFrame()) return;
+
+          sent = true;
+          const { origin, pathname } = window.parent.location;
+          const page = {
+            page_location: origin + pathname,
+            page_title: window.parent.document.title,
+            page_referrer: "",
+            ignore_referrer: true,
+          };
+
+          gtag("js", new Date());
+          gtag("config", measurementId, {
+            ...page,
+            send_page_view: false,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+          });
+          gtag("event", "page_view", { ...page, send_to: measurementId });
+        });
+        window.parent.postMessage("meishanpark:analytics-ready", location.origin);
+      }, { once: true });
+      document.head.append(tag);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

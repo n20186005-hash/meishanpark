@@ -1,6 +1,7 @@
 ---
 import { AUTHORITY_LINKS, PARK, RATING } from "../data/park";
 import { CLIMATE_META } from "../data/season";
+import { MEISHAN_FORECAST_URL } from "../data/forecast";
 
 interface Props {
   /** 章節標題 */
@@ -67,14 +68,8 @@ const { title = "資料來源與授權", showLog = false, class: className = "" 
     <div class="rounded-xl bg-cream p-4">
       <dt class="font-bold text-pine">氣象與氣候資料</dt>
       <dd class="mt-1.5 leading-relaxed">
-        即時天氣與未來 7 日預報為園區座標的區域推估值，由
-        <a
-          href="https://open-meteo.com/"
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          class="text-pine underline underline-offset-2">Open-Meteo</a
-        >
-        氣象資料服務提供（CC BY 4.0），於伺服器端取得後以邊緣快取提供，約每 10 分鐘更新。
+        <a href={MEISHAN_FORECAST_URL} class="text-pine underline underline-offset-2">中央氣象署梅山鄉預報</a>
+        提供最新鄉鎮天氣與一週預報。
         <br />
         <span class="text-xs text-mist">
           30 年氣候常態值引用 {CLIMATE_META.sourceName}

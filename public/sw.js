@@ -6,7 +6,7 @@
  *  - Google Fonts：cache-first
  *  - 其餘跨網域請求（GA、Google Maps iframe）：不攔截，直接放行
  */
-const VERSION = "meishanpark-v1";
+const VERSION = "meishanpark-v2";
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
 const FONTS_CACHE = `${VERSION}-fonts`;
@@ -91,6 +91,9 @@ self.addEventListener("fetch", (event) => {
     }
     return;
   }
+
+  // 分析框架不進入離線導覽快取。
+  if (url.pathname === "/_analytics/" || url.pathname === "/_analytics") return;
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirstPage(request));

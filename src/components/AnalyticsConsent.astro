@@ -1,0 +1,97 @@
+<details class="md:col-span-3">
+  <summary class="w-fit cursor-pointer rounded font-medium text-cream underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+    Google Analytics 設定
+  </summary>
+  <p class="mt-2 max-w-prose text-sm leading-relaxed">
+    Google Analytics 用於統計頁面瀏覽，預設關閉。你可隨時在這裡撤回同意。網站另使用 Cloudflare Web Analytics。
+  </p>
+  <div id="analytics-options" hidden>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button id="analytics-allow" type="button" class="rounded border border-cream px-3 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">同意 Google Analytics</button>
+      <button id="analytics-deny" type="button" class="rounded border border-cream px-3 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">拒絕或撤回</button>
+    </div>
+    <p id="analytics-status" class="mt-2 text-sm" role="status">Google Analytics 已關閉。</p>
+  </div>
+</details>
+
+<script is:inline>
+  (() => {
+    const key = "meishanpark.ga4-consent.v1";
+    const options = document.getElementById("analytics-options");
+    const status = document.getElementById("analytics-status");
+    let frame;
+    let pageViewDispatched = false;
+    let leaving = false;
+    let storageFailed = false;
+
+    function hasConsent() {
+      try {
+        return !storageFailed && localStorage.getItem(key) === "granted";
+      } catch {
+        return false;
+      }
+    }
+
+    function destroyFrame() {
+      frame?.remove();
+      frame = undefined;
+    }
+
+    function syncConsent() {
+      const granted = hasConsent();
+      status.textContent = granted ? "Google Analytics 已開啟。" : "Google Analytics 已關閉。";
+      if (!granted || leaving) {
+        destroyFrame();
+        return;
+      }
+      if (frame || pageViewDispatched || document.prerendering) return;
+      frame = document.createElement("iframe");
+      frame.id = "meishanpark-analytics";
+      frame.title = "Google Analytics";
+      frame.hidden = true;
+      frame.referrerPolicy = "no-referrer";
+      frame.src = "/_analytics/";
+      document.body.append(frame);
+    }
+
+    function updateConsent(granted) {
+      if (!granted) destroyFrame();
+      try {
+        if (granted) localStorage.setItem(key, "granted");
+        else localStorage.removeItem(key);
+        storageFailed = false;
+      } catch {
+        storageFailed = true;
+        destroyFrame();
+        status.textContent = "瀏覽器無法儲存設定，分析框架已關閉。";
+        return;
+      }
+      syncConsent();
+    }
+
+    document.getElementById("analytics-allow").addEventListener("click", () => updateConsent(true));
+    document.getElementById("analytics-deny").addEventListener("click", () => updateConsent(false));
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) syncConsent();
+    });
+    window.addEventListener("pagehide", () => {
+      leaving = true;
+      destroyFrame();
+    });
+    window.addEventListener("pageshow", () => {
+      leaving = false;
+      syncConsent();
+    });
+    document.addEventListener("prerenderingchange", syncConsent, { once: true });
+    window.addEventListener("message", (event) => {
+      if (event.origin !== location.origin || !frame || event.source !== frame.contentWindow ||
+          event.data !== "meishanpark:analytics-ready" || !hasConsent() ||
+          leaving || pageViewDispatched) return;
+      pageViewDispatched = true;
+      frame.contentWindow.postMessage("meishanpark:analytics-pageview", location.origin);
+    });
+
+    options.hidden = false;
+    syncConsent();
+  })();
+</script>
