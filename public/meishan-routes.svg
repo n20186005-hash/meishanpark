@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="530" viewBox="0 0 360 530" font-family="sans-serif" fill="#183e32">
+<title>嘉義梅山公園五線圖</title>
+<rect width="360" height="530" rx="20" fill="#f3ead4"/>
+<path fill="#cadccc" d="M0 62Q66 8 140 49T250 34T360 30V76H0Z"/>
+<path fill="#91b6a3" d="M175 76Q243 17 288 47L322 23L360 46V76Z"/>
+<text x="16" y="30" font-size="20" font-weight="bold">梅山公園 · 五線圖</text>
+<text x="16" y="61" font-size="13">市街在西 ← 坡腳 → 東側山坡</text>
+<g transform="translate(0 99)" fill="#873955">
+<text x="16" font-weight="bold">1 人文線</text><text x="338" text-anchor="end" font-size="14">45–65 分鐘</text>
+<path stroke="#873955" stroke-width="3" stroke-dasharray="5 4" fill="none" d="M60 24 Q125 39 180 24T300 24"/>
+<circle cx="60" cy="24" r="6" /><text x="60" y="53" text-anchor="middle" font-size="15" fill="#183e32">1 梅林下層</text>
+<circle cx="180" cy="24" r="6" /><text x="180" y="53" text-anchor="middle" font-size="15" fill="#183e32">2 作家簡介碑</text>
+<circle cx="300" cy="24" r="6" /><text x="300" y="53" text-anchor="middle" font-size="15" fill="#183e32">3 詩作石刻</text>
+</g>
+<g transform="translate(0 184)" fill="#206747">
+<text x="16" font-weight="bold">2 生態線</text><text x="338" text-anchor="end" font-size="14">50–75 分鐘</text>
+<path stroke="#206747" stroke-width="3" stroke-dasharray="6 4" fill="none" d="M60 24 Q125 39 180 24T300 24"/>
+<circle cx="60" cy="24" r="6" /><text x="60" y="53" text-anchor="middle" font-size="15" fill="#183e32">1 梅林主步道</text>
+<circle cx="180" cy="24" r="6" /><text x="180" y="53" text-anchor="middle" font-size="15" fill="#183e32">2 木棧道</text>
+<circle cx="300" cy="24" r="6" /><text x="300" y="53" text-anchor="middle" font-size="15" fill="#183e32">3 樹屋平台</text>
+</g>
+<g transform="translate(0 269)" fill="#285990">
+<text x="16" font-weight="bold">3 觀景線</text><text x="338" text-anchor="end" font-size="14">60–90 分鐘</text>
+<path stroke="#285990" stroke-width="3" stroke-dasharray="7 4" fill="none" d="M60 24 Q125 39 180 24T300 24"/>
+<circle cx="60" cy="24" r="6" /><text x="60" y="53" text-anchor="middle" font-size="15" fill="#183e32">1 樹屋平台</text>
+<circle cx="180" cy="24" r="6" /><text x="180" y="53" text-anchor="middle" font-size="15" fill="#183e32">2 山頂瞭望台</text>
+<circle cx="300" cy="24" r="6" /><text x="300" y="53" text-anchor="middle" font-size="15" fill="#183e32">3 觀景平台</text>
+</g>
+<g transform="translate(0 354)" fill="#99450b">
+<text x="16" font-weight="bold">4 親子線</text><text x="338" text-anchor="end" font-size="14">45–70 分鐘</text>
+<path stroke="#99450b" stroke-width="3" stroke-dasharray="8 4" fill="none" d="M60 24 Q125 39 180 24T300 24"/>
+<circle cx="60" cy="24" r="6" /><text x="60" y="53" text-anchor="middle" font-size="15" fill="#183e32">1 遊具廣場</text>
+<circle cx="180" cy="24" r="6" /><text x="180" y="53" text-anchor="middle" font-size="15" fill="#183e32">2 表演廣場</text>
+<circle cx="300" cy="24" r="6" /><text x="300" y="53" text-anchor="middle" font-size="15" fill="#183e32">3 兒童遊戲區</text>
+</g>
+<g transform="translate(0 439)" fill="#685196">
+<text x="16" font-weight="bold">5 鄉野線</text><text x="338" text-anchor="end" font-size="14">2–3 小時</text>
+<path stroke="#685196" stroke-width="3" stroke-dasharray="9 4" fill="none" d="M60 24 Q125 5 180 24T300 24"/>
+<circle cx="60" cy="24" r="6" /><text x="60" y="53" text-anchor="middle" font-size="15" fill="#183e32">1 梅林下層</text>
+<circle cx="180" cy="24" r="6" /><text x="180" y="53" text-anchor="middle" font-size="15" fill="#183e32">2 梅山市街</text>
+<circle cx="300" cy="24" r="6" /><text x="300" y="53" text-anchor="middle" font-size="15" fill="#183e32">3 梅問屋</text>
+</g>
+<text x="180" y="518" text-anchor="middle" font-size="13">由左至右讀站序，鄉野線向西出園｜非比例</text>
+</svg>

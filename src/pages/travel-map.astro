@@ -1,0 +1,82 @@
+---
+import { SITE } from "../data/park";
+const routes = [["人文","讀一段山坡上的詩","45–65 分鐘","#873955","喜歡地方故事的人，上午九點從主入口出發。帶張紙記下詩裡的一個地名，下山再找找它。",[["梅林下層","plum-blossom","步行 3–5 分鐘","5–10","先記住樹幹和坡地的樣子，待會讀到梅花時，想想作者站在哪裡。"],["作家簡介碑","literary-trail","沿梅林上緣走 3–5 分鐘","5–10","從黑碑挑一位作家，記住名字再進步道。"],["詩作石刻","literary-trail","循石板上行 2–5 分鐘","15–20","找一方看得清楚的石刻，退到路旁讀完一首。"]],"沿原路留 10 分鐘回入口。石階濕時就在簡介碑折返，改看公園沿革。","history","讀公園沿革"],["生態","從梅枝看到鳳凰木樹冠","50–75 分鐘","#206747","想觀察樹形，清晨從主入口進園。冬天找梅花，初夏把時間留給鳳凰木。",[["梅林主步道","plum-blossom","步行 3–5 分鐘","10–15","選一根低枝，從枝端往回找花芽或新葉，留在鋪面上觀察。"],["木棧道","nature","經文學步道走 5–10 分鐘","5–10","看坡面與棧道的高度差，聽見鳥聲先停下來，別播放叫聲引鳥。"],["樹屋平台","phoenix-flower","循階梯走 3–5 分鐘","10–15","沿欄杆看鳳凰木如何分枝。沒開花時，找找細小葉片拼出的輪廓。"]],"留 10–15 分鐘下坡。雨後跳過木面，回梅林比較向陽與背陰的枝條。","nature","看季節與生態"],["觀景","從林間走到山頂看市街","60–90 分鐘","#285990","適合能連走階梯、想拍遠景的人。上午八點從主入口出發，先看山頭是否被雲遮住。",[["樹屋平台","phoenix-flower","循上坡指標走 8–12 分鐘","5–10","先借樹枝框住一小片天空，試拍明暗差。"],["山頂瞭望台","photo-spots","沿階梯上行 7–12 分鐘","15–20","先找坡腳的房子，再沿屋頂望向平原，拍一張寬景。"],["觀景平台","walking-routes","循下山指標走 5–10 分鐘","5–10","坐下歇腳，換個高度再找剛才那排屋頂。"]],"留 10–15 分鐘回主入口。山頂起霧就省下爬階梯的力氣，改拍近處樹影。","weather","先看山區天氣"],["親子","把遊戲時間留在主步道","45–70 分鐘","#99450b","推車家庭先在入口認清綠色主步道，上午趁遊具還沒曬熱出發。",[["遊具廣場","map","從鄰近大門步行 3–5 分鐘","10–15","用大型字母造型約定集合點，先確認遊具年齡標示。"],["表演廣場","facilities","沿主步道走 3–5 分鐘","5–10","在廣場邊補水。若有活動，沿外圍通過，保持出入口暢通。"],["兒童遊戲區","accessibility","續走主步道 3–5 分鐘","15–20","讓孩子選一項遊戲，結束前五分鐘提醒回程。"]],"原路留 8–10 分鐘回大門。遇施工圍籬就折返，別抬推車上樹屋階梯。","facilities","先找廁所與休息點"],["鄉野","跟著一顆梅子下山","2–3 小時","#685196","適合對農產有興趣的自駕旅客。上午由梅山公園出發，從坡地往市區走，午前到中山路的梅子工廠。",[["梅林下層","plum-blossom","主入口步行 3–5 分鐘","15–20","看看枝條上的花或葉。冬天賞花，別把花季當成採果期。"],["梅山市街","services","折回停車處再開車，含找車位留 15–25 分鐘","25–40","在中山路一帶吃點心，問問店家蜜餞的酸甜度怎麼調。"],["梅問屋","factory","沿中山路開車含停車留 10–15 分鐘","35–50","梅子元氣館在中山路 527 號。比較青梅加工前後的形狀與口感，買之前先看成分。"]],"留 20–25 分鐘開車回公園取物或休息。若直接往交流道，可在館內結束。想做手作，出發前先問場次和費用，館內改留約 90 分鐘。","day-trip","接續嘉義一日遊"]] as const;
+const faq = [
+  ["只有半小時，該從哪裡折返？","從主入口到梅林下層，留十分鐘看枝條。走到作家簡介碑時看錶，剩十分鐘就回頭。"],
+  ["不開車能走哪幾條？","搭到梅山站後，沿中山路往公園步行先留 10–15 分鐘。前四線都能步行完成，另留回站時間，先查回程班次。"],
+  ["冬天沒開梅花還值得上山嗎？","可以。陰天讀詩刻，放晴再選瞭望台。只想看花就先查花況，十二月至一月也有早晚花的差別。"],
+  ["帶推車能從遊戲區直接接樹屋嗎？","樹屋前有階梯。推車留在主步道，同行成人可輪流上去，先約好在廣場會合。"]
+];
+const title = "嘉義梅山公園旅行地圖｜五條主題路線，從詩碑走到梅子工廠";
+const description = "用嘉義梅山公園旅行地圖挑一條散步路線。比較讀詩、賞樹、登高、親子與梅子小旅行，查每站步程、折返點和雨天備案。";
+const factory = "https://www.plummyume.com.tw/pages/factory-tour";
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />
+    <template data-adsense-disabled>
+      <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634" crossorigin="anonymous"></script>
+    </template>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={SITE.domain + "/travel-map/"} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={SITE.domain + "/images/hero-park-overview.jpg"} />
+</head>
+<body>
+<main>
+  <nav><a href="/">嘉義梅山公園指南</a> ／ <a href="/map/">園區導覽圖</a></nav>
+  <h1>嘉義梅山公園旅行地圖<br/>五條主題路線，從詩碑走到梅子工廠</h1>
+  <p>先決定今天想爬多高。推車走坡腳，讀詩和看樹到半山，想看嘉南平原才登頂。梅山在內陸，這裡把看海換成看山城。若有一個上午，還能從梅林一路追到市街的梅子加工廠。</p>
+  <figure>
+    <img width="360" height="530" src="/meishan-routes.svg" alt="五線選擇圖，園內由坡腳往高處走，鄉野線則出園往市區。各站順序見下方。" />
+    <figcaption>虛線表示遊覽順序。找入口、廁所與實際岔路請開<a href="/map/">園區圖</a>。可另存<a href="/meishan-routes.svg">五線圖</a>離線看。</figcaption>
+  </figure>
+  <nav aria-label="跳至路線">{routes.map(([name,,,color],i)=><a class="pill" style={{color}} href={"#route-"+(i+1)}>{i+1} {name}</a>)}</nav>
+  <p>每次選一線即可。園內一般散步免費，個人免預約。各段時間依<a href="/walking-routes/">園內走法</a>與<a href="/photo-spots/">入口步程</a>估算，另計停留，總時間已留回程與休息。花季找車位及等車另抓時間。</p>
+  {routes.map(([name,headline,time,color,lead,stops,tip,slug,label],i)=>(
+    <section id={"route-"+(i+1)} style={{borderColor: color}}>
+      <b style={{color}}>{i+1} ／ {name} · {time}</b>
+      <h2>{headline}</h2><p>{lead}</p>
+      <ol>{stops.map(([place,url,move,stay,note])=><li>
+        <strong>{place}</strong> · 停留 {stay} 分鐘
+        <div>{move}</div>{note} <a href={url==="factory"?factory:"/"+url+"/"}>{url==="factory"?"查館方體驗安排":"查看相關指南"}</a>
+      </li>)}</ol>
+      <p>{tip} <a href={"/"+slug+"/"}>{label}</a></p>
+    </section>
+  ))}
+  <section>
+    <h2>上坡前，先把回程排好</h2>
+    <p>冬梅常見於十二月至一月，優先選平日早上。出門看<a href="/today/">花況</a>，人多先讀詩。下雨可直接到<a href={factory}>梅問屋梅子元氣館</a>，一般參觀免門票，手作另計。</p>
+    <p>從嘉義市區自駕單程先抓 40–50 分鐘，往返另加約 80–100 分鐘。先查<a href="/parking/">停車位置</a>或<a href="/transportation/">公車接駁</a>。把回程班次截圖，小攤備些新臺幣，刷卡先問店家。</p>
+    <p>海外旅客按護照查入境與簽證條件，將證件副本、保險與行程分開備份。確認漫遊或當地上網方案，帶適配扁腳插座的轉接頭，核對充電器是否支援 110V、60Hz。</p>
+    <p>拍照顧好隨身物，別跨欄或摘梅。進廟衣著整齊，拍攝先詢問。用餐先看服務費，通常不用另留小費。報警撥 110，火警或救護撥 119，說明最近的大門和設施。</p>
+    <a href="https://www.taiwan.net.tw/m1.aspx?sno=0001064">交通部觀光署實用資訊</a> · <a href="https://www.nfa.gov.tw/cht/?code=list&amp;ids=66">消防署緊急電話</a>
+  </section>
+  <section><h2>選線常見問題</h2>
+    {faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+  <footer>園區及季節資料來自<a href="https://chiayicamera.cyhg.gov.tw/scenes_content.aspx?sid=140">嘉義縣場景簿</a>與<a href="https://www.ali-nsa.net/content/files/taiwantrip-taiping-route-zh-tw.pdf">阿里山管理處嘉義太平線摺頁</a>。<a href="/">回首頁</a></footer>
+</main>
+</body>
+</html>
+<style>
+  body{background:#faf7ed;color:#233b34;font:1.05rem/1.85 system-ui,sans-serif;margin:0}
+  main{max-width:44rem;margin:auto;padding:1.25rem}
+  h1,h2{font-family:serif;line-height:1.45;text-wrap:balance}
+  h1{font-size:clamp(1.6rem,5vw,2.25rem)}
+  h2{margin:.4rem 0}
+  a{color:#125949;text-underline-offset:.22em}
+  figure{margin:1rem auto;max-width:26rem}
+  img{display:block;width:100%;height:auto}
+  figcaption,li div{font-size:.93rem;color:#425e55}
+  .pill{display:inline-block;border:1px solid;border-radius:2rem;padding:.55rem .85rem;margin:.25rem;text-decoration:none;font-weight:bold}
+  section{border-top:4px solid #204e43;margin:2rem 0;padding-top:1rem}
+  li,details{padding:.75rem 0;border-bottom:1px solid #cbd5c7}
+  summary{cursor:pointer;font-weight:bold}
+  :focus-visible{outline:3px solid #874603;outline-offset:4px}
+</style>
